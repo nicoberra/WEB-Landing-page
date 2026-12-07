@@ -140,28 +140,81 @@
     });
   });
 
+  // Carrusel 3D de trabajos: la del medio grande y de frente, las de los
+  // costados giradas y atrás. Se mueve con el scroll nativo (dedo, rueda,
+  // flechas), así que en el celu se desliza natural.
+  var track = document.querySelector('[data-flow-track]');
+  var flowCenter = function () {};
+  if (track) {
+    var slides = function () { return $$('.work', track).filter(function (w) { return !w.classList.contains('is-hidden'); }); };
+    var active = null;
+    var ticking = false;
+    var paint = function () {
+      ticking = false;
+      var r = track.getBoundingClientRect();
+      var mid = r.left + r.width / 2;
+      var best = null, bestD = Infinity;
+      slides().forEach(function (w) {
+        var b = w.getBoundingClientRect();
+        var p = (b.left + b.width / 2 - mid) / b.width; // 0 = al centro, ±1 = al lado
+        var a = Math.min(Math.abs(p), 3);
+        if (Math.abs(p) < bestD) { bestD = Math.abs(p); best = w; }
+        if (reduce) { w.style.transform = ''; w.style.opacity = a > 1.6 ? '.55' : '1'; w.style.zIndex = String(10 - Math.round(a)); return; }
+        var s = Math.sign(p);
+        var pull = -s * Math.min(a, 2.4) * b.width * 0.34; // se meten debajo de la del medio
+        var rot = -s * Math.min(a, 1) * 32;
+        var sc = 1 - Math.min(a, 2.4) * 0.12;
+        w.style.transform = 'translateX(' + pull.toFixed(1) + 'px) rotateY(' + rot.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+        w.style.zIndex = String(100 - Math.round(a * 10));
+        w.style.opacity = a > 2.6 ? String(Math.max(0, 1 - (a - 2.6) * 2.5)) : '1';
+      });
+      if (best !== active) {
+        if (active) active.classList.remove('is-active');
+        active = best;
+        if (active) active.classList.add('is-active');
+      }
+    };
+    var queue = function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+    var goTo = function (w, smooth) {
+      if (!w) return;
+      track.scrollTo({ left: w.offsetLeft + w.offsetWidth / 2 - track.clientWidth / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    };
+    var step = function (d) { var list = slides(); var i = list.indexOf(active); goTo(list[Math.max(0, Math.min(list.length - 1, i + d))], true); };
+    track.addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    var prev = document.querySelector('[data-flow-prev]');
+    var next = document.querySelector('[data-flow-next]');
+    if (prev) prev.addEventListener('click', function () { step(-1); });
+    if (next) next.addEventListener('click', function () { step(1); });
+    // Tocar una de costado la trae al medio (y recién ahí se abre)
+    $$('[data-open]', track).forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        var w = b.closest('.work');
+        if (w !== active) { e.stopImmediatePropagation(); goTo(w, true); }
+      });
+    });
+    flowCenter = function () { var list = slides(); goTo(list[Math.min(1, list.length - 1)], false); queue(); };
+    // Arranca con la segunda al medio, así se ven tarjetas a los dos lados
+    requestAnimationFrame(flowCenter);
+  }
+
   // Filtro de trabajos
   $$('[data-filter]').forEach(function (f) {
     f.addEventListener('click', function () {
       var t = f.getAttribute('data-filter');
       $$('[data-filter]').forEach(function (o) { o.classList.toggle('is-on', o === f); o.setAttribute('aria-pressed', String(o === f)); });
-      $$('.work').forEach(function (w, k) {
+      $$('.work').forEach(function (w) {
         var show = t === 'todos' || (' ' + w.getAttribute('data-type') + ' ').indexOf(' ' + t + ' ') > -1;
         w.classList.toggle('is-hidden', !show);
-        if (show && !reduce) {
-          w.animate([{ opacity: 0, transform: 'translateY(24px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: (k % 4) * 60, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' });
-        }
       });
+      flowCenter();
+      if (track && !reduce) track.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' });
     });
   });
-
-  // En el celu (sin mouse), cada web se recorre sola cuando está a la vista
-  if (!fine && !reduce && 'IntersectionObserver' in window) {
-    var tour = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { e.target.classList.toggle('is-touring', e.isIntersecting); });
-    }, { threshold: 0.6 });
-    $$('.work').forEach(function (w) { tour.observe(w); });
-  }
 
   // Visor de la web completa
   var viewer = document.querySelector('[data-viewer]');

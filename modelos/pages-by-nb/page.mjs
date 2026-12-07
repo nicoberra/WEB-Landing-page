@@ -114,25 +114,28 @@ function works(config) {
     <div class="filters" role="group" aria-label="Filtrar trabajos">
       ${types.map(([t, label], i) => `<button type="button" class="filter${i === 0 ? ' is-on' : ''}" data-filter="${t}" aria-pressed="${i === 0}">${esc(label)}</button>`).join('\n      ')}
     </div>
-    <div class="works__grid">
+    <div class="flow" data-flow data-reveal>
+      <div class="flow__track" data-flow-track tabindex="0" aria-label="Webs que hice (deslizá para ver más)">
       ${w.items
         .map(
-          (it, i) => `<article class="work work--${esc(it.color)}" data-type="${esc(it.type.join(' '))}" data-reveal style="--d:${(i % 2) * 120}ms">
+          (it, i) => `<article class="work work--${esc(it.color)}" data-type="${esc(it.type.join(' '))}" aria-label="${esc(it.name)}">
         <button type="button" class="work__shot" data-open="${i}" aria-label="Ver la web de ${esc(it.name)} completa">
-          <span class="browser"><span class="browser__bar"><i></i><i></i><i></i><span>${esc(it.url ? it.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : it.name)}</span></span>
-            <span class="browser__view"><img src="${esc(it.web)}" alt="Página de ${esc(it.name)} en la compu" loading="lazy" decoding="async"></span></span>
-          ${iphone(it.cel, 'loading="lazy" decoding="async"', 'phone')}
+          <img src="${esc(it.cel)}" alt="Web de ${esc(it.name)} en el celular" loading="lazy" decoding="async">
           <span class="work__zoom" aria-hidden="true">Ver completa ↗</span>
         </button>
-        <div class="work__info">
-          <h3 class="work__name">${esc(it.name)}</h3>
-          <p class="work__kind">${esc(it.kind)}</p>
-          <ul class="work__tags">${it.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-          ${it.url ? `<a class="work__visit" href="${esc(it.url)}" ${ext}>Visitar ${arrow}</a>` : ''}
+        <div class="work__cap">
+          <span class="work__dot" aria-hidden="true">${esc(it.name.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '').charAt(0))}</span>
+          <span class="work__txt"><h3 class="work__name">${esc(it.name)}</h3><span class="work__kind">${esc(it.kind)}</span></span>
+          ${it.url ? `<a class="work__visit" href="${esc(it.url)}" ${ext} aria-label="Visitar la web de ${esc(it.name)}">↗</a>` : ''}
         </div>
       </article>`
         )
         .join('\n      ')}
+      </div>
+      <div class="flow__nav">
+        <button type="button" class="flow__btn" data-flow-prev aria-label="Web anterior">←</button>
+        <button type="button" class="flow__btn" data-flow-next aria-label="Web siguiente">→</button>
+      </div>
     </div>
   </div>
   <dialog class="viewer" data-viewer aria-label="Vista completa de la web">
