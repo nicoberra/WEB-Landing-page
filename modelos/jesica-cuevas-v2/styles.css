@@ -3293,3 +3293,12 @@ summary,
 .manifesto__leaf.doodle--palta { width: max(11%, 42px); color: var(--accent); }
 /* En la cinta verde oscuro todos van en verde claro, como las hojas */
 .tick__leaf.doodle { color: var(--apple); }
+
+/* Manifiesto: la parte en negrita (la letra de títulos tiene un solo grosor,
+   así que se engrosa con un contorno del mismo color) */
+.manifesto__text strong {
+  font-weight: 400;
+  -webkit-text-stroke: 0.04em currentColor;
+  paint-order: stroke fill;
+  letter-spacing: 0.012em;
+}

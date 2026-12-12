@@ -127,7 +127,7 @@ export default {
     // Manifiesto: se va "encendiendo" palabra por palabra al bajar.
     manifestoEyebrow: 'Mi forma de trabajar',
     manifesto:
-      'Me niego a que la única meta sea bajar de peso. Quiero que rindas mejor, que tengas energía y que aprendas a elegir qué comer en el súper, en tu casa o antes de entrenar. Mi objetivo es que, con el tiempo, no me necesites.',
+      'Me niego a que la única meta sea **bajar de peso**. Quiero que rindas mejor, que tengas energía y que aprendas a elegir qué comer en el súper, en tu casa o antes de entrenar. Mi objetivo es que, con el tiempo, no me necesites.',
     // Columna de matrícula y formación (debajo de la foto, en compu): solo datos
     // reales y verificables (de su CV y de la placa de servicios).
     trust: [

@@ -810,17 +810,12 @@
     gsap.fromTo('[data-badge]', { rotation: -120, scale: 0.6 }, { rotation: 140, scale: 1, ease: 'none', scrollTrigger: { trigger: figure, start: 'top 90%', end: 'bottom top', scrub: 0.5 } });
   }
 
-  // ---------- Manifiesto: se enciende palabra por palabra ----------
+  // ---------- Manifiesto ----------
+  // La frase aparece entera, con todo el color de una (sin el efecto de
+  // palabra por palabra): solo una entrada suave al llegar.
   var mText = document.querySelector('[data-words]');
   if (mText) {
-    var words = mText.textContent.trim().split(/\s+/);
-    mText.innerHTML = words.map(function (w) { return '<span class="w">' + w.replace(/[&<>]/g, '') + '</span>'; }).join(' ');
-    var spans = mText.querySelectorAll('.w');
-    ST.create({ trigger: mText, start: 'top 80%', end: 'bottom 45%', scrub: true, onUpdate: function (self) {
-      var lit = self.progress * spans.length;
-      for (var i = 0; i < spans.length; i++) spans[i].style.setProperty('--o', Math.max(0.14, Math.min(1, lit - i + 1)));
-    } });
-    spans.forEach(function (s) { s.style.setProperty('--o', 0.14); });
+    gsap.from(mText, { y: 24, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: mText, start: 'top 85%', once: true } });
   }
 
   // ---------- Planes: desplazamiento lateral mientras se baja ----------

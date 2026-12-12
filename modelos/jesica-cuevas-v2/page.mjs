@@ -295,7 +295,7 @@ ${headHtml}
       <div class="manifesto__copy">
         <p class="eyebrow">${esc(v.manifestoEyebrow)}</p>
         <h2 class="visually-hidden" id="manifiesto-titulo">${esc(v.manifestoEyebrow)}</h2>
-        <p class="manifesto__text" data-words>${esc(v.manifesto)}</p>
+        <p class="manifesto__text" data-words>${esc(v.manifesto).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>
         <div class="manifesto__foot">
           <p class="manifesto__sign">${rich(config.about.title)}</p>
         </div>
