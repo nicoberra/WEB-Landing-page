@@ -50,7 +50,9 @@ export default {
   process: {
     ...base.process,
     steps: base.process.steps.map((st) =>
-      st.title === 'Primera consulta'
+      st.title === 'Tu plan'
+        ? { ...st, text: 'Recibís un plan 100% adaptado a vos, a tu rutina y a tus objetivos.' }
+        : st.title === 'Primera consulta'
         ? {
             ...st,
             text: 'Charlamos sobre tus hábitos, tu entrenamiento y tu objetivo. Si venís a la consulta presencial, hacemos la evaluación antropométrica. Si es online, nos vemos por videollamada y armamos tu plan con lo que me contás, sin mediciones a distancia.',
