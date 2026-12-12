@@ -876,9 +876,14 @@
   });
 
   // ---------- Pasos: entran de derecha a izquierda, uno detrás del otro ----------
-  gsap.utils.toArray('[data-step]').forEach(function (el, i) {
-    gsap.fromTo(el, { xPercent: 110, rotation: 5, opacity: 0 }, { xPercent: 0, rotation: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 62%', scrub: 0.6 } });
-  });
+  // Van sumándose de a uno mientras se baja; cuando la fila llega al centro
+  // de la pantalla ya están todos.
+  var stepsList = document.querySelector('.steps__list');
+  var stepEls = gsap.utils.toArray('[data-step]');
+  if (stepsList && stepEls.length) {
+    gsap.timeline({ scrollTrigger: { trigger: stepsList, start: 'top 92%', end: 'center 52%', scrub: 0.6 } })
+      .fromTo(stepEls, { xPercent: 60, y: 30, rotation: 4, opacity: 0 }, { xPercent: 0, y: 0, rotation: 0, opacity: 1, ease: 'power2.out', stagger: 0.5, duration: 1 });
+  }
 
   // ---------- Títulos que suben palabra por palabra (a la par del scroll) ----------
   gsap.utils.toArray('[data-rise-words]').forEach(function (el) {
