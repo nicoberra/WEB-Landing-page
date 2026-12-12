@@ -977,7 +977,8 @@ main section[id] {
   overflow: hidden;
   background: var(--ink);
   color: var(--bg);
-  transform: rotate(-2.5deg) scale(1.04);
+  /* Derecha (antes iba inclinada) */
+  transform: none;
 }
 
 /* En la portada: atrás del texto, cruzando en diagonal hacia arriba a la derecha */
@@ -987,14 +988,16 @@ main section[id] {
   left: -12%;
   right: -12%;
   /* Más abajo: cruza el borde entre la portada y la sección siguiente */
-  bottom: calc(-1 * clamp(70px, 8vw, 120px));
+  /* Derecha: pegada justo debajo de la portada, sin franja clara en el medio */
+  bottom: 0;
+  transform: translateY(100%);
   padding: 0;
   overflow: visible;
   pointer-events: none;
 }
 
 .hero .tick {
-  transform: rotate(-8deg);
+  transform: none;
 }
 
 .tick__track {
