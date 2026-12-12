@@ -732,7 +732,7 @@ main:focus {
 .float--2 { bottom: 6%; right: 0; width: 60px; height: 60px; color: var(--accent); }
 .float--3 { top: 46%; left: -4%; width: 30px; height: 30px; transform: rotate(40deg); }
 .float--4 { top: 34%; right: -7%; width: 46px; height: 46px; transform: rotate(18deg); }
-.float--6 { top: -2%; right: 14%; width: 46px; height: 46px; transform: rotate(-8deg); color: var(--accent); }
+.float--6 { top: -2%; right: 14%; width: 52px; height: 52px; transform: none; color: var(--accent); }
 .float--5 { bottom: -5%; left: 28%; width: 40px; height: 40px; transform: rotate(-110deg); color: var(--sage, var(--apple)); }
 
 /* Contenido que vuela hasta el encabezado. Con JavaScript pasa a "fixed" y
@@ -3343,4 +3343,9 @@ summary,
 }
 @media (max-width: 380px) {
   .top__name { top: calc(env(safe-area-inset-top, 0px) + 35px); }
+}
+
+/* Celular: el brazo arriba de la foto, al centro (así no lo tapa "Recetarios") */
+@media (max-width: 900px) {
+  .float--6 { top: -14%; right: auto; left: 44%; }
 }
