@@ -824,10 +824,13 @@
   if (plans && track) {
     plans.classList.add('is-horizontal');
     var dist = function () { return Math.max(0, track.offsetLeft + track.scrollWidth - plans.clientWidth); };
+    // En compu se fija un poco más abajo (debajo de la barra de arriba): así no
+    // hace falta dejar tanto espacio vacío arriba del título "Elegí tu objetivo".
+    var plansTop = function () { return window.innerWidth > 900 ? 72 : 0; };
     gsap.to(track, {
       x: function () { return -dist(); },
       ease: 'none',
-      scrollTrigger: { trigger: plans, start: 'top top', end: function () { return '+=' + dist(); }, scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: plans, start: function () { return 'top ' + plansTop(); }, end: function () { return '+=' + dist(); }, scrub: 0.8, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
     });
     // Con el dedo también: arrastrar a los costados avanza/retrocede los planes
     // (mueve el scroll, que es lo que maneja el desplazamiento). Al llegar al

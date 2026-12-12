@@ -26,11 +26,18 @@ const DOODLES = {
   zanahoria: `<path d="M28 12.5 9.5 33.2c-1 1.1-2.8-.6-1.8-1.7L24.5 9c2.2-2.3 5.8 1.2 3.5 3.5Z" fill="currentColor"/><path d="M26.5 10.5c.5-4.5 3.5-7 7.5-7-.5 3.5-3 6.5-7.5 7Zm0 0c4-.8 7.5.6 9 3.5-3.4.8-6.6-.3-9-3.5Z" fill="currentColor"/><path d="M19 17l3 2.5M15 22l2.5 2M12 27l2 1.5" ${HL}/>`,
   botella: `<rect x="12.5" y="10" width="15" height="27" rx="4.5" fill="currentColor"/><rect x="15.5" y="3" width="9" height="5.5" rx="1.6" fill="currentColor"/><path d="M15.5 17h9M15.5 30h9M16 21.5v5" ${HL}/>`,
   hoja: `<path d="M6 34C6 18 16 6 36 4c-1 19-12 30-30 30Z" fill="currentColor"/><path d="M8 32 28 12" ${HL}/>`,
-  pelota: `<circle cx="20" cy="20" r="16" fill="currentColor"/><path d="M20 13.5l6.2 4.5-2.4 7.3h-7.6l-2.4-7.3Z" fill="rgba(255,255,255,.6)"/><path d="M20 13.5V4.5M26.2 18l8.6-2.8M23.8 25.3l5.3 7.3M16.2 25.3l-5.3 7.3M13.8 18l-8.6-2.8" ${HL}/>`,
-  adn: `<path d="M13 3.5c0 8.5 14 9.5 14 16.5s-14 8-14 16.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M27 3.5c0 8.5-14 9.5-14 16.5s14 8 14 16.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/><path d="M15 8.5h10M17 13.5h6M17 26.5h6M15 31.5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  // Pelota de fútbol clásica: blanca, con el pentágono del medio y los de los costados
+  pelota: (id) => `<defs><clipPath id="${id}"><circle cx="20" cy="20" r="16.5"/></clipPath></defs><circle cx="20" cy="20" r="16.5" fill="#fff"/><g clip-path="url(#${id})" fill="currentColor"><polygon points="20.00,14.40 25.33,18.27 23.29,24.53 16.71,24.53 14.67,18.27"/><polygon points="20.00,9.20 15.05,5.61 16.94,-0.21 23.06,-0.21 24.95,5.61"/><polygon points="30.27,16.66 32.16,10.85 38.27,10.85 40.16,16.66 35.22,20.26"/><polygon points="26.35,28.74 32.46,28.74 34.35,34.55 29.40,38.14 24.46,34.55"/><polygon points="13.65,28.74 15.54,34.55 10.60,38.14 5.65,34.55 7.54,28.74"/><polygon points="9.73,16.66 4.78,20.26 -0.16,16.66 1.73,10.85 7.84,10.85"/></g><path d="M20 14.4V9.2M25.33 18.27l4.94-1.61M23.29 24.53l3.06 4.21M16.71 24.53l-3.06 4.21M14.67 18.27l-4.94-1.61" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.5 11.5a13 13 0 0 1 5-4" ${HL}/>`,
+  // ADN: doble hélice con sus "escalones" (una hebra más clara, para dar profundidad)
+  adn: `<path d="M15.24 5.83H24.76M12.60 8.67H27.40M15.24 11.50H24.76M15.24 17.17H24.76M12.60 20.00H27.40M15.24 22.83H24.76M15.24 28.50H24.76M12.60 31.33H27.40M15.24 34.17H24.76" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".45"/><path d="M20.00 3.00 L18.59 3.57 L17.22 4.13 L15.91 4.70 L14.71 5.27 L13.64 5.83 L12.72 6.40 L11.98 6.97 L11.44 7.53 L11.11 8.10 L11.00 8.67 L11.11 9.23 L11.44 9.80 L11.98 10.37 L12.72 10.93 L13.64 11.50 L14.71 12.07 L15.91 12.63 L17.22 13.20 L18.59 13.77 L20.00 14.33 L21.41 14.90 L22.78 15.47 L24.09 16.03 L25.29 16.60 L26.36 17.17 L27.28 17.73 L28.02 18.30 L28.56 18.87 L28.89 19.43 L29.00 20.00 L28.89 20.57 L28.56 21.13 L28.02 21.70 L27.28 22.27 L26.36 22.83 L25.29 23.40 L24.09 23.97 L22.78 24.53 L21.41 25.10 L20.00 25.67 L18.59 26.23 L17.22 26.80 L15.91 27.37 L14.71 27.93 L13.64 28.50 L12.72 29.07 L11.98 29.63 L11.44 30.20 L11.11 30.77 L11.00 31.33 L11.11 31.90 L11.44 32.47 L11.98 33.03 L12.72 33.60 L13.64 34.17 L14.71 34.73 L15.91 35.30 L17.22 35.87 L18.59 36.43 L20.00 37.00" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="M20.00 3.00 L21.41 3.57 L22.78 4.13 L24.09 4.70 L25.29 5.27 L26.36 5.83 L27.28 6.40 L28.02 6.97 L28.56 7.53 L28.89 8.10 L29.00 8.67 L28.89 9.23 L28.56 9.80 L28.02 10.37 L27.28 10.93 L26.36 11.50 L25.29 12.07 L24.09 12.63 L22.78 13.20 L21.41 13.77 L20.00 14.33 L18.59 14.90 L17.22 15.47 L15.91 16.03 L14.71 16.60 L13.64 17.17 L12.72 17.73 L11.98 18.30 L11.44 18.87 L11.11 19.43 L11.00 20.00 L11.11 20.57 L11.44 21.13 L11.98 21.70 L12.72 22.27 L13.64 22.83 L14.71 23.40 L15.91 23.97 L17.22 24.53 L18.59 25.10 L20.00 25.67 L21.41 26.23 L22.78 26.80 L24.09 27.37 L25.29 27.93 L26.36 28.50 L27.28 29.07 L28.02 29.63 L28.56 30.20 L28.89 30.77 L29.00 31.33 L28.89 31.90 L28.56 32.47 L28.02 33.03 L27.28 33.60 L26.36 34.17 L25.29 34.73 L24.09 35.30 L22.78 35.87 L21.41 36.43 L20.00 37.00" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  // Brazo haciendo fuerza (bíceps)
+  brazo: `<path d="M2.5 35c0-7 4.5-11.5 9-12.5.3-7.4 4.7-12 9.6-11.2 3.6.6 5.4 4 5.1 8.6l-.4 5.6 2.3-11.3c-2-1.2-2.6-4-1.4-6.4C28 5.2 31 4 33.6 4.8c2.6.8 3.9 3.5 3 6.1l-1.4 4.2.9 14c.3 4.6-2.6 8.4-7.4 8.4H5.2c-1.6 0-2.7-1.1-2.7-2.5Z" fill="currentColor"/><path d="M10 22.5c.7-4.2 3.3-7 6.6-7.4M29.4 9.4c1.5-1.4 3.6-1.5 5-.4" ${HL}/>`,
 };
-const doodle = (name, cls = '') =>
-  `<svg class="leaf doodle doodle--${name} ${cls}" viewBox="0 0 40 40" aria-hidden="true">${DOODLES[name] || DOODLES.hoja}</svg>`;
+let doodleId = 0;
+const doodle = (name, cls = '') => {
+  const d = DOODLES[name] || DOODLES.hoja;
+  return `<svg class="leaf doodle doodle--${name} ${cls}" viewBox="0 0 40 40" aria-hidden="true">${typeof d === 'function' ? d(`dd${++doodleId}`) : d}</svg>`;
+};
 // En la cinta se van alternando
 const TICK_DOODLES = ['manzana', 'pelota', 'palta', 'adn'];
 
@@ -173,7 +180,7 @@ export function renderPage(config) {
   const plans = config.services.items;
   const cred = config.credentials;
   const products = config.products;
-  const tick = v.ticker.map((t, i) => `<span>${esc(t)}</span>${doodle(TICK_DOODLES[i % TICK_DOODLES.length], 'tick__leaf')}`).join('');
+  const tick = () => v.ticker.map((t, i) => `<span>${esc(t)}</span>${doodle(TICK_DOODLES[i % TICK_DOODLES.length], 'tick__leaf')}`).join('');
 
   const headHtml = head(config).replace('<link rel="stylesheet" href="styles.css">', `${brandFonts()}\n<link rel="stylesheet" href="styles.css">`).replace(
     '<script src="main.js" defer></script>',
@@ -241,7 +248,7 @@ ${headHtml}
     <div class="tick-band">
       <div class="tick" role="presentation">
         <p class="visually-hidden">${v.ticker.map(esc).join(', ')}</p>
-        <div class="tick__track" data-tick aria-hidden="true"><div class="tick__row">${tick}</div><div class="tick__row">${tick}</div></div>
+        <div class="tick__track" data-tick aria-hidden="true"><div class="tick__row">${tick()}</div><div class="tick__row">${tick()}</div></div>
       </div>
     </div>
     <div class="hero__copy">
@@ -271,6 +278,7 @@ ${headHtml}
         ${leaf('float float--2')}
         ${doodle('pelota', 'float float--3')}
         ${doodle('adn', 'float float--4')}
+        ${doodle('brazo', 'float float--6')}
         ${leaf('float float--5')}
       </div>
     </div>

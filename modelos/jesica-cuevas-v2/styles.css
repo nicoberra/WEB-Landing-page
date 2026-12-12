@@ -732,6 +732,7 @@ main:focus {
 .float--2 { bottom: 6%; right: 0; width: 60px; height: 60px; color: var(--accent); }
 .float--3 { top: 46%; left: -4%; width: 30px; height: 30px; transform: rotate(40deg); }
 .float--4 { top: 34%; right: -7%; width: 46px; height: 46px; transform: rotate(18deg); }
+.float--6 { top: -2%; right: 14%; width: 46px; height: 46px; transform: rotate(-8deg); color: var(--accent); }
 .float--5 { bottom: -5%; left: 28%; width: 40px; height: 40px; transform: rotate(-110deg); color: var(--sage, var(--apple)); }
 
 /* Contenido que vuela hasta el encabezado. Con JavaScript pasa a "fixed" y
@@ -775,6 +776,7 @@ main section[id] {
   .float--3 { animation-duration: 5s; animation-delay: -1s; }
   .float--4 { animation-duration: 6.8s; animation-delay: -3s; }
   .float--5 { animation-duration: 8s; animation-delay: -4s; }
+  .float--6 { animation-duration: 7s; animation-delay: -1.5s; }
 
   @keyframes morph {
     0% { border-radius: 62% 38% 46% 54% / 55% 45% 55% 45%; }
@@ -1232,12 +1234,14 @@ main section[id] {
 
 /* Con animación: una fila que se desplaza de costado (main.js agrega la clase) */
 .plans.is-horizontal {
-  /* Fijada arriba: deja lugar a la barra para que se lea todo el título */
-  padding-top: 118px;
+  /* En compu se fija a 72 px de arriba (main.js): con esto el título queda
+     justo debajo de la barra, sin tanto espacio vacío */
+  padding-top: 50px;
 }
 
 @media (max-width: 900px) {
   .plans.is-horizontal {
+    /* deja lugar a los botones Planes / Recetarios / Contacto de arriba */
     padding-top: 136px;
   }
 }
@@ -3293,8 +3297,8 @@ summary,
 
 /* Dibujos de nutrición y deporte (reemplazan a parte de las hojas) */
 .float.doodle--manzana { width: 58px; height: 58px; }
-.float.doodle--pelota { width: 50px; height: 50px; color: var(--ink); }
-.float.doodle--adn { color: var(--accent); }
+.float.doodle--pelota { width: 54px; height: 54px; color: var(--ink); }
+.float.doodle--adn { width: 50px; height: 50px; color: var(--accent); }
 .manifesto__leaf.doodle--palta { width: max(11%, 42px); color: var(--accent); }
 /* En la cinta verde oscuro todos van en verde claro, como las hojas */
 .tick__leaf.doodle { color: var(--apple); }
@@ -3317,4 +3321,15 @@ summary,
 .manifesto__text {
   font-size: clamp(22px, 2.4vw, 40px);
   line-height: 1.12;
+}
+
+/* "Comé para nutrirte…" centrada */
+.manifesto__sign {
+  display: block;
+  text-align: center;
+}
+
+/* Menos espacio vacío entre "Mi forma de trabajar" y los planes */
+.manifesto {
+  padding-bottom: clamp(36px, calc(var(--screen) * 0.06), 64px);
 }

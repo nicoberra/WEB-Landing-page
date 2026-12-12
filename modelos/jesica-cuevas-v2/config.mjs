@@ -23,22 +23,27 @@ export default {
   // Servicios: ajustes de texto pedidos para esta versión.
   services: {
     ...base.services,
-    items: base.services.items.map((it) => {
-      if (it.title === 'Antropometría') {
-        return {
-          ...it,
-          title: 'Composición corporal',
-          description: 'Un plan adaptado a tu objetivo de descenso de grasa o aumento muscular, con evaluación antropométrica en las consultas presenciales.',
-        };
-      }
-      if (it.title.startsWith('Plant-based')) {
-        return {
-          ...it,
-          description: 'Planes para una alimentación basada en plantas y acompañamiento nutricional adaptado a diagnósticos como celiaquía, SIBO e IMO.',
-        };
-      }
-      return it;
-    }),
+    // Nutrición deportiva, Composición corporal y Planificación de competencias
+    // van juntas en una sola tarjeta (pedido de Nicolás).
+    items: base.services.items
+      .filter((it) => it.title !== 'Antropometría' && it.title !== 'Planificación de competencias')
+      .map((it) => {
+        if (it.title === 'Nutrición deportiva') {
+          return {
+            ...it,
+            title: 'Nutrición deportiva y composición corporal',
+            description:
+              'Un plan pensado para tu deporte y tu rutina: mejorá tu rendimiento, bajá grasa o ganá músculo con evaluación antropométrica en las consultas presenciales, y llegá bien a cada competencia.',
+          };
+        }
+        if (it.title.startsWith('Plant-based')) {
+          return {
+            ...it,
+            description: 'Planes para una alimentación basada en plantas y acompañamiento nutricional adaptado a diagnósticos como celiaquía, SIBO e IMO.',
+          };
+        }
+        return it;
+      }),
   },
 
   // Primera consulta: la antropometría es solo presencial; online es por videollamada.
