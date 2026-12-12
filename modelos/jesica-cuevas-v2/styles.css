@@ -3137,6 +3137,13 @@ h4,
 
 .hero__title .hl__in {
   font-weight: 400;
+  /* Más gruesa: la letra de títulos tiene un solo grosor, así que se le suma
+     un contorno del mismo color (pedido de Nicolás) */
+  -webkit-text-stroke: 0.038em currentColor;
+  paint-order: stroke fill;
+  /* un poquito de aire para que las letras más gruesas no se peguen */
+  letter-spacing: 0.018em;
+  word-spacing: 0.08em;
 }
 
 /* Portada: la línea del medio va escrita a mano */
