@@ -733,6 +733,7 @@ main:focus {
 .float--3 { top: 46%; left: -4%; width: 30px; height: 30px; transform: rotate(40deg); }
 .float--4 { top: 34%; right: -7%; width: 46px; height: 46px; transform: rotate(18deg); }
 .float--6 { top: -2%; right: 14%; width: 52px; height: 52px; transform: none; color: var(--accent); }
+.float--7 { top: 64%; left: -13%; width: 78px; height: 78px; color: #D99A8B; }
 .float--5 { bottom: -5%; left: 28%; width: 40px; height: 40px; transform: rotate(-110deg); color: var(--sage, var(--apple)); }
 
 /* Contenido que vuela hasta el encabezado. Con JavaScript pasa a "fixed" y
@@ -3348,4 +3349,27 @@ summary,
 /* Celular: el brazo arriba de la foto, al centro (así no lo tapa "Recetarios") */
 @media (max-width: 900px) {
   .float--6 { top: -14%; right: auto; left: 44%; }
+}
+
+/* Celular: el intestino con la lupa, a la derecha abajo */
+@media (max-width: 900px) {
+  .float--7 { top: auto; bottom: 8%; left: auto; right: -4%; width: 66px; height: 66px; }
+}
+
+/* ===== Dibujos alrededor de la foto: separados de la foto (la foto ocupa
+   del 9% al 91% de la caja), sin taparla. ===== */
+.float { transition: opacity 0.3s; }
+.float--1 { top: 4%; left: 4%; right: auto; bottom: auto; }
+.float--6 { top: -8%; right: 18%; left: auto; bottom: auto; }
+.float--4 { top: 38%; right: -10%; left: auto; bottom: auto; }
+.float--3 { top: 44%; left: -13%; right: auto; bottom: auto; }
+.float--7 { top: 66%; right: -12%; left: auto; bottom: auto; width: 74px; height: 74px; }
+.float--2 { bottom: -6%; right: 14%; left: auto; top: auto; }
+.float--5 { bottom: -8%; left: 16%; right: auto; top: auto; }
+
+@media (max-width: 900px) {
+  .float--6 { top: -14%; left: 45%; right: auto; }
+  .float--3 { left: -11%; }
+  .float--4 { right: -9%; }
+  .float--7 { top: 64%; right: -11%; width: 62px; height: 62px; }
 }

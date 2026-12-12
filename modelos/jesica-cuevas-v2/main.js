@@ -701,6 +701,7 @@
   if (fly && holder && slot) {
     fly.classList.add('is-flying');
     var smooth = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+    var floats = [].slice.call(fly.querySelectorAll('.float'));
     var updateFly = function () {
       var h = holder.getBoundingClientRect();
       var s = slot.getBoundingClientRect();
@@ -776,6 +777,13 @@
       updateRail(dockDist);
       // La línea curva de la barra se dibuja al mismo ritmo que sube la foto
       if (top) top.style.setProperty('--line', e.toFixed(4));
+      // Los dibujitos nunca tapan el nombre ni los botones de arriba: si
+      // pasan por debajo de la barra, se esconden.
+      var barBottom = top ? top.getBoundingClientRect().bottom : 0;
+      for (var fi = 0; fi < floats.length; fi++) {
+        var fr = floats[fi].getBoundingClientRect();
+        floats[fi].style.opacity = fr.top < barBottom + 4 ? '0' : '';
+      }
     };
     updateFly();
     gsap.ticker.add(updateFly);
