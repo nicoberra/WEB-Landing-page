@@ -546,10 +546,12 @@
     var away = d > 0 && !dockRow ? bandOut() : 0;
     // Celular: la fila fija se muestra al llegar arriba y se va cuando pasa la cinta
     // (se va cuando la cinta termina de subir hasta la barra)
-    var bandLow = band ? band.getBoundingClientRect().bottom - view.off > 150 : true;
     // El cambio a la fila fija se hace recién cuando los botones llegaron
     // (como se deslizan con un poco de demora, puede tardar un instante más)
-    var swap = dockRow && d >= 0.98 && bandLow && bubbleClose;
+    // Una vez que llegaron, la fila fija de la barra queda siempre en el mismo
+    // lugar (ya no se esconde con la cinta ni vuelven a aparecer los que se
+    // deslizan, que era lo que los hacía moverse al bajar).
+    var swap = dockRow && d >= 0.98 && (bubbleClose || top.classList.contains('has-menu'));
     if (dockRow) top.classList.toggle('has-menu', swap);
     else top.classList.remove('has-menu');
     // Los botones no saltan con cada golpe de la ruedita: se deslizan hacia su

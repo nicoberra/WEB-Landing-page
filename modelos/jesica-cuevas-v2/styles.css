@@ -3333,3 +3333,14 @@ summary,
 .manifesto {
   padding-bottom: clamp(36px, calc(var(--screen) * 0.06), 64px);
 }
+
+/* El nombre bien al medio: a la misma altura que el botón "Turnos" */
+@media (max-width: 900px) {
+  .top__name { top: calc(env(safe-area-inset-top, 0px) + 52px); }
+}
+@media (max-width: 560px) {
+  .top__name { top: calc(env(safe-area-inset-top, 0px) + 42px); }
+}
+@media (max-width: 380px) {
+  .top__name { top: calc(env(safe-area-inset-top, 0px) + 35px); }
+}
