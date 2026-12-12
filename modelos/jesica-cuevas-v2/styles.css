@@ -3385,3 +3385,12 @@ summary,
 @media (max-width: 640px) {
   .steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Celular y tablet: los botones del menú y la línea curva, más arriba
+   (más pegados a la barra, sin tanto hueco) */
+@media (max-width: 900px) {
+  .top__menu { top: calc(100% - 14px); }
+  .top.has-menu::before { inset: 0 0 -40px; }
+  .top.has-menu .top__line { inset: 0 0 -40px; height: calc(100% + 40px); }
+  .plans.is-horizontal { padding-top: 120px; }
+}
