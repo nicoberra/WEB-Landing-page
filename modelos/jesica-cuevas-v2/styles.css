@@ -731,6 +731,8 @@ main:focus {
 .float--1 { top: 2%; left: 4%; transform: rotate(-20deg); }
 .float--2 { bottom: 6%; right: 0; width: 60px; height: 60px; color: var(--accent); }
 .float--3 { top: 46%; left: -4%; width: 30px; height: 30px; transform: rotate(40deg); }
+.float--4 { top: 34%; right: -7%; width: 46px; height: 46px; transform: rotate(18deg); }
+.float--5 { bottom: -5%; left: 28%; width: 40px; height: 40px; transform: rotate(-110deg); color: var(--sage, var(--apple)); }
 
 /* Contenido que vuela hasta el encabezado. Con JavaScript pasa a "fixed" y
    se mueve con transform; sin JavaScript queda quieto en la portada. */
@@ -771,6 +773,8 @@ main section[id] {
 
   .float--2 { animation-duration: 7.5s; animation-delay: -2s; }
   .float--3 { animation-duration: 5s; animation-delay: -1s; }
+  .float--4 { animation-duration: 6.8s; animation-delay: -3s; }
+  .float--5 { animation-duration: 8s; animation-delay: -4s; }
 
   @keyframes morph {
     0% { border-radius: 62% 38% 46% 54% / 55% 45% 55% 45%; }
@@ -3289,7 +3293,8 @@ summary,
 
 /* Dibujos de nutrición y deporte (reemplazan a parte de las hojas) */
 .float.doodle--manzana { width: 58px; height: 58px; }
-.float.doodle--pesa { width: 50px; height: 50px; color: var(--ink); }
+.float.doodle--pelota { width: 50px; height: 50px; color: var(--ink); }
+.float.doodle--adn { color: var(--accent); }
 .manifesto__leaf.doodle--palta { width: max(11%, 42px); color: var(--accent); }
 /* En la cinta verde oscuro todos van en verde claro, como las hojas */
 .tick__leaf.doodle { color: var(--apple); }

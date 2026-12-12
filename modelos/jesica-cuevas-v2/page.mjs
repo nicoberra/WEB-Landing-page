@@ -26,6 +26,8 @@ const DOODLES = {
   zanahoria: `<path d="M28 12.5 9.5 33.2c-1 1.1-2.8-.6-1.8-1.7L24.5 9c2.2-2.3 5.8 1.2 3.5 3.5Z" fill="currentColor"/><path d="M26.5 10.5c.5-4.5 3.5-7 7.5-7-.5 3.5-3 6.5-7.5 7Zm0 0c4-.8 7.5.6 9 3.5-3.4.8-6.6-.3-9-3.5Z" fill="currentColor"/><path d="M19 17l3 2.5M15 22l2.5 2M12 27l2 1.5" ${HL}/>`,
   botella: `<rect x="12.5" y="10" width="15" height="27" rx="4.5" fill="currentColor"/><rect x="15.5" y="3" width="9" height="5.5" rx="1.6" fill="currentColor"/><path d="M15.5 17h9M15.5 30h9M16 21.5v5" ${HL}/>`,
   hoja: `<path d="M6 34C6 18 16 6 36 4c-1 19-12 30-30 30Z" fill="currentColor"/><path d="M8 32 28 12" ${HL}/>`,
+  pelota: `<circle cx="20" cy="20" r="16" fill="currentColor"/><path d="M20 13.5l6.2 4.5-2.4 7.3h-7.6l-2.4-7.3Z" fill="rgba(255,255,255,.6)"/><path d="M20 13.5V4.5M26.2 18l8.6-2.8M23.8 25.3l5.3 7.3M16.2 25.3l-5.3 7.3M13.8 18l-8.6-2.8" ${HL}/>`,
+  adn: `<path d="M13 3.5c0 8.5 14 9.5 14 16.5s-14 8-14 16.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M27 3.5c0 8.5-14 9.5-14 16.5s14 8 14 16.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/><path d="M15 8.5h10M17 13.5h6M17 26.5h6M15 31.5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
 };
 const doodle = (name, cls = '') =>
   `<svg class="leaf doodle doodle--${name} ${cls}" viewBox="0 0 40 40" aria-hidden="true">${DOODLES[name] || DOODLES.hoja}</svg>`;
@@ -267,7 +269,9 @@ ${headHtml}
         </div>
         ${doodle('manzana', 'float float--1')}
         ${leaf('float float--2')}
-        ${doodle('pesa', 'float float--3')}
+        ${doodle('pelota', 'float float--3')}
+        ${doodle('adn', 'float float--4')}
+        ${leaf('float float--5')}
       </div>
     </div>
   </section>
