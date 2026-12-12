@@ -15,6 +15,23 @@ const hasContactPhoto = existsSync(new URL('./' + CONTACT_PHOTO, import.meta.url
 const leaf = (cls = '') =>
   `<svg class="leaf ${cls}" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34C6 18 16 6 36 4c-1 19-12 30-30 30Z" fill="currentColor"/><path d="M8 32 28 12" stroke="rgba(255,255,255,.55)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
 
+// Dibujos de nutrición y deporte para el fondo (mismo estilo que la hoja:
+// relleno de color con un brillo blanco). Reemplazan a parte de las hojas.
+const HL = 'stroke="rgba(255,255,255,.55)" stroke-width="1.6" fill="none" stroke-linecap="round"';
+const DOODLES = {
+  manzana: `<path d="M20 12c-3-3-11-3-13 4-2 8 3 18 8 19 2 .4 3-1 5-1s3 1.4 5 1c5-1 10-11 8-19-2-7-10-7-13-4Z" fill="currentColor"/><path d="M20 12c0-3 1-6 3-8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M22.5 9.5c2-4 7-5.5 9.5-4.5-1 3.5-5.5 5.5-9.5 4.5Z" fill="currentColor"/><path d="M11 19c0-3 2-5.5 4.5-5.5" ${HL}/>`,
+  palta: `<path d="M20 3c-6 0-8 9-12 17-3 7 2 16 12 16s15-9 12-16C28 12 26 3 20 3Z" fill="currentColor"/><circle cx="20" cy="25" r="8" fill="rgba(255,255,255,.45)"/><circle cx="20" cy="25.5" r="4.6" fill="currentColor"/><path d="M13 15c1-3 2.5-5.5 4.5-7" ${HL}/>`,
+  pesa: `<rect x="2.5" y="12" width="6" height="16" rx="2" fill="currentColor"/><rect x="9" y="15.5" width="4" height="9" rx="1.5" fill="currentColor"/><rect x="12.5" y="18.4" width="15" height="3.2" rx="1.6" fill="currentColor"/><rect x="27" y="15.5" width="4" height="9" rx="1.5" fill="currentColor"/><rect x="31.5" y="12" width="6" height="16" rx="2" fill="currentColor"/><path d="M5.5 15v10M34.5 15v10" ${HL}/>`,
+  limon: `<circle cx="20" cy="20" r="16" fill="currentColor"/><circle cx="20" cy="20" r="12" ${HL}/><path d="M20 8.5v23M10 14.3l20 11.4M10 25.7l20-11.4" ${HL}/>`,
+  zanahoria: `<path d="M28 12.5 9.5 33.2c-1 1.1-2.8-.6-1.8-1.7L24.5 9c2.2-2.3 5.8 1.2 3.5 3.5Z" fill="currentColor"/><path d="M26.5 10.5c.5-4.5 3.5-7 7.5-7-.5 3.5-3 6.5-7.5 7Zm0 0c4-.8 7.5.6 9 3.5-3.4.8-6.6-.3-9-3.5Z" fill="currentColor"/><path d="M19 17l3 2.5M15 22l2.5 2M12 27l2 1.5" ${HL}/>`,
+  botella: `<rect x="12.5" y="10" width="15" height="27" rx="4.5" fill="currentColor"/><rect x="15.5" y="3" width="9" height="5.5" rx="1.6" fill="currentColor"/><path d="M15.5 17h9M15.5 30h9M16 21.5v5" ${HL}/>`,
+  hoja: `<path d="M6 34C6 18 16 6 36 4c-1 19-12 30-30 30Z" fill="currentColor"/><path d="M8 32 28 12" ${HL}/>`,
+};
+const doodle = (name, cls = '') =>
+  `<svg class="leaf doodle doodle--${name} ${cls}" viewBox="0 0 40 40" aria-hidden="true">${DOODLES[name] || DOODLES.hoja}</svg>`;
+// En la cinta se van alternando
+const TICK_DOODLES = ['manzana', 'pesa', 'palta'];
+
 const icons = {
   instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="fill"/></svg>',
   whatsapp: '<svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6Z"/><path d="M9.2 8.6c.3-.6.8-.6 1-.1l.6 1.4c.1.3 0 .6-.2.8l-.4.4c.5 1 1.3 1.8 2.3 2.3l.4-.4c.2-.2.5-.3.8-.2l1.4.6c.5.2.5.7-.1 1-1 .6-2.4.4-3.9-.7a8.6 8.6 0 0 1-2.6-2.9c-.7-1.4-.6-2.4.7-2.2Z" class="fill"/></svg>',
@@ -154,7 +171,7 @@ export function renderPage(config) {
   const plans = config.services.items;
   const cred = config.credentials;
   const products = config.products;
-  const tick = v.ticker.map((t) => `<span>${esc(t)}</span>${leaf('tick__leaf')}`).join('');
+  const tick = v.ticker.map((t, i) => `<span>${esc(t)}</span>${doodle(TICK_DOODLES[i % TICK_DOODLES.length], 'tick__leaf')}`).join('');
 
   const headHtml = head(config).replace('<link rel="stylesheet" href="styles.css">', `${brandFonts()}\n<link rel="stylesheet" href="styles.css">`).replace(
     '<script src="main.js" defer></script>',
@@ -240,7 +257,6 @@ ${headHtml}
       <div class="hero__ctas">
         <a class="btn btn--solid" data-magnetic ${linkAttrs(book.href)}>${esc(v.heroCta)}${arrow}</a>
       </div>
-      <p class="hero__where">${esc(v.heroWhere || p.location)}</p>
     </div>
     <!-- El hueco (hero__visual) guarda el lugar; al bajar, "hero__fly" vuela
          achicándose hasta el lugar del logo en el encabezado (ver main.js). -->
@@ -249,9 +265,9 @@ ${headHtml}
         <div class="blob" data-blob>
           <img src="${esc(p.photo.src)}" alt="${esc(p.photo.alt)}" width="${p.photo.width}" height="${p.photo.height}" style="object-position:${esc(p.photo.position || '50% 30%')}" fetchpriority="high">
         </div>
-        ${leaf('float float--1')}
+        ${doodle('manzana', 'float float--1')}
         ${leaf('float float--2')}
-        ${leaf('float float--3')}
+        ${doodle('pesa', 'float float--3')}
       </div>
     </div>
   </section>
@@ -273,7 +289,7 @@ ${headHtml}
           <circle cx="100" cy="100" r="98" class="manifesto__badge-bg"/>
           <text><textPath href="#badge-path" textLength="462" lengthAdjust="spacing">${esc(`Lic. en Nutrición ✦ ${p.license} ✦ `)}</textPath></text>
         </svg>
-        ${leaf('manifesto__leaf manifesto__leaf--1')}
+        ${doodle('palta', 'manifesto__leaf manifesto__leaf--1')}
         ${leaf('manifesto__leaf manifesto__leaf--2')}
       </figure>
       <div class="manifesto__copy">

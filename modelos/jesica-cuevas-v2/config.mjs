@@ -118,8 +118,7 @@ export default {
     tagText: 'Especialista en nutrición deportiva y hormonal',
     heroLines: ['Una alimentación', 'que acompañe', 'tu vida.'],
     heroText: 'Nutrición personalizada para generar buenos hábitos, mejorar tu composición corporal, cuidar tu salud hormonal y potenciar tu rendimiento.',
-    // Etiqueta debajo de los botones de la portada
-    heroWhere: 'Consulta virtual en cualquier parte y presencial',
+    // (La etiqueta debajo del botón de la portada se sacó a pedido)
     heroCta: 'Consultá por tu turno',
     // Texto que gira alrededor de la foto.
     ring: 'Nutrición deportiva ✦ Salud hormonal ✦ Antropometría ISAK ✦ ',
