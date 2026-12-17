@@ -135,6 +135,7 @@ body.quieta{overflow:hidden}
 .print .b .b-d{font:600 clamp(17px,4.6vw,20px)/1 var(--hand);color:#e2b860;transform:rotate(-2deg)}
 .print .f{background:#fbfaf6;padding:8% 8% 0;display:flex;flex-direction:column}
 .print .f .ph{flex:1;max-height:76%;border-radius:2px}
+.print .f .ph{position:relative}.print .f .ph img{position:absolute;inset:0}
 .print .f b{font:600 clamp(22px,6.4vw,28px)/1 var(--hand);color:#2b2320;text-align:center;margin-top:6px}
 .print .f small{font:600 17px/1.1 var(--hand);color:#6a5d55;text-align:center;padding:0 4px}
 .print.top{cursor:pointer}
@@ -319,7 +320,7 @@ const DATA={
   // Una foto instantánea por cada mes juntos (desde febrero de 2026).
   // f = foto, p = frase de adelante, atras = lo escrito atrás, fecha = la fecha de atrás
   meses:[
-    {m:'Febrero',p:'Acá empezó todo',atras:'Acá va lo que le escribís atrás',fecha:'15/02/2026'},
+    {m:'Febrero',p:'Acá empezó todo',f:'assets/fotos/mes-01-febrero.webp',atras:'De nuestras primeras fotos juntos, todavía no te había dicho te amo y me moría por hacerlo',fecha:'07/02/2026'},
     {m:'Marzo',p:'Frase de ejemplo',atras:'Acá va lo que le escribís atrás',fecha:'Marzo 2026'},
     {m:'Abril',p:'Frase de ejemplo',atras:'Acá va lo que le escribís atrás',fecha:'Abril 2026'},
     {m:'Mayo',p:'Frase de ejemplo',atras:'Acá va lo que le escribís atrás',fecha:'Mayo 2026'},
