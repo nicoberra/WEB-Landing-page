@@ -3,7 +3,7 @@
 //  Copia fiel de regalo-navidad-nsaoq.vercel.app. Es una sola página que ya
 //  trae todo adentro: los textos y fotos se cambian en regalo.html, en el
 //  bloque "Todo lo que se cambia está acá" (const DATA = { ... }).
-//  Las fotos del mapa están en assets/fotos y el mapa (MapLibre) en assets/mapa.
+//  Las fotos del mapa están en assets/fotos y las imágenes del mapa en assets/mapa.
 // ============================================================================
 export default {
   // El regalo no tiene que aparecer en Google
