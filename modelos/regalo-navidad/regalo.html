@@ -134,20 +134,26 @@ body.quieta{overflow:hidden}
 #flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:#fff;opacity:0}
 @media (prefers-reduced-motion:no-preference){#flash.on{animation:flashFuerte .6s ease-out}}
 @keyframes flashFuerte{0%{opacity:0}8%{opacity:.95}25%{opacity:.85}100%{opacity:0}}
-.pile{position:relative;flex:1;width:100%;min-height:calc(var(--pw)*86/54 + 34px);margin-top:calc(var(--cw)*-.087);clip-path:inset(0 -100vw -100vh -100vw);perspective:1100px}
-.print{position:absolute;left:50%;top:0;width:var(--pw);aspect-ratio:54/86;margin-left:calc(var(--pw) / -2);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1);border:0;padding:0;background:none}
+.pile{position:relative;flex:1;width:100%;min-height:calc(var(--pw)*86/54 + 34px);margin-top:calc(var(--cw)*-.087);}
+.sal{position:absolute;inset:0;pointer-events:none;perspective:1100px;clip-path:inset(0 -100vw -100vh -100vw)}
+.sal.fuera{clip-path:none}
+.pile{touch-action:pan-y}
+.count span{display:block;font-size:13px;opacity:.7;margin-top:3px}
+.sal .print{pointer-events:auto}
+.print{position:absolute;left:50%;top:0;width:var(--pw);aspect-ratio:54/86;margin-left:calc(var(--pw) / -2);transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1);border:0;padding:0;background:none}
 .print .f,.print .b{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .print .b{background:#1e1e1e;display:grid;place-items:center;transform:rotateY(180deg)}
 .print .b::before{content:"";position:absolute;inset:7% 9% 24%;border-radius:3px;background:repeating-linear-gradient(135deg,#262626 0 6px,#222 6px 12px)}
-.print .b{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:14% 12%;text-align:center}
+.print .b{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4%;padding:15% 10% 9%;text-align:center}
 .print .b span{position:relative}
-.print .b .b-n{position:absolute;top:6%;left:8%;font:600 20px var(--hand);color:#e2b860;opacity:.85}
-.print .b .b-t{font:600 clamp(20px,5.6vw,25px)/1.15 var(--hand);color:#fbf4e6;transform:rotate(-3deg)}
-.print .b .b-d{font:600 clamp(17px,4.6vw,20px)/1 var(--hand);color:#e2b860;transform:rotate(-2deg)}
+.print .b .b-n{position:absolute;top:5%;left:8%;font:600 calc(var(--pw)*.085) var(--hand);color:#e2b860;opacity:.85}
+.print .b .b-t{font:600 calc(var(--pw)*.122)/1.14 var(--hand);color:#fbf4e6;transform:rotate(-3deg)}
+.print .b.largo .b-t{font-size:calc(var(--pw)*.108)}
+.print .b .b-d{font:600 calc(var(--pw)*.082)/1 var(--hand);color:#e2b860;transform:rotate(-2deg)}
 .print .f{background:#fbfaf6;padding:8% 8% 0;display:flex;flex-direction:column}
 .print .f .ph{flex:1;max-height:76%;border-radius:2px}
 .print .f .ph{position:relative}.print .f .ph img{position:absolute;inset:0}
-.print .f b{font:600 clamp(22px,6.4vw,28px)/1 var(--hand);color:#2b2320;text-align:center;margin-top:6px}
+.print .f b{font:600 calc(var(--pw)*.118)/1 var(--hand);color:#2b2320;text-align:center;margin-top:6px}
 .print .f small{font:600 17px/1.1 var(--hand);color:#6a5d55;text-align:center;padding:0 4px}
 .print.top{cursor:pointer}
 .print.top .b{animation:none}
@@ -300,7 +306,7 @@ body.quieta{overflow:hidden}
     <div class="letter" id="letter" hidden></div>
   </section>
   <div id="resto" hidden>
-    <section><div class="eyebrow reveal">Nuestra historia</div><h2 class="reveal">Lo que nos trajo hasta acá</h2><ol class="time" id="time"></ol></section>
+    <!-- Historia: oculta por pedido de Nico (para mostrarla, sacar "hidden") --><section hidden><div class="eyebrow reveal">Nuestra historia</div><h2 class="reveal">Lo que nos trajo hasta acá</h2><ol class="time" id="time"></ol></section>
     <section><div class="eyebrow reveal">Nuestros lugares</div><h2 class="reveal">El mapa de lo que vivimos hasta ahora</h2><p class="soft reveal">Tocá una foto para verla más grande.</p><div class="mq" id="map"></div><div class="place" id="place" aria-live="polite" hidden></div></section>
     <!-- Tarjeta para raspar: oculta por ahora (para mostrarla, sacar "hidden") -->
     <section class="c" hidden><div class="eyebrow reveal">El último regalo</div><h2 class="reveal">Raspá la tarjeta</h2><div class="scratch" id="scratch"><div class="coupon"><small>VALE POR</small><b id="vale"></b><span id="vale-de"></span></div><canvas id="sc" aria-label="Tarjeta para raspar"></canvas></div><button class="btn" id="sc-all" type="button">Raspar todo</button></section>
@@ -605,34 +611,77 @@ function esperarFotos(){const o=new IntersectionObserver(e=>{if(e[0].isIntersect
 
 // 4) La cámara imprime de a una foto: sale dada vuelta, se toca para verla y sale la siguiente
 const M=DATA.meses,N=M.length;
+const otra=i=>i>0&&M[i-1].m===M[i].m; // otra foto del mismo mes
 const rot=i=>(((i*37)%11-5)*.7)||2;
 function sacarFotos(){imprimir(0)}
+// Cuando la foto ya salió, se agranda para verla bien: crece hacia abajo y, si no alcanza el lugar, sube un poco por delante de la cámara
+function reposo(p){const pl=$('pile'),s=Math.min(1.4,(innerWidth-44)/p.offsetWidth);return `translateY(${Math.round(Math.min(22,pl.clientHeight-6-p.offsetHeight*s))}px) scale(${s.toFixed(3)})`}
+const caras=i=>{const x=M[i],o=otra(i);return `<span class="f"><span class="ph">${photo(x.f)}</span><b>${esc(x.m)}</b><small>${esc(x.p)}</small></span><span class="b${(x.atras||'').length>95?' largo':''}"><span class="b-n">${i+1}</span><span class="b-t">${o?'':nom(x.atras||'')}</span><span class="b-d">${esc(x.fecha||'')}</span></span>`};
+// La primera foto de cada mes sale dada vuelta, con el texto atrás. Las demás del mismo mes ("otra")
+// salen solas, ya del lado de la foto, más rápido, y se apoyan encima de la anterior.
 function imprimir(i){
-  const x=M[i],p=document.createElement('button'),cam=$('camara'),sec=$('s-fotos');
-  p.className='print';p.type='button';p.dataset.i=i;p.setAttribute('aria-label',`Foto ${i+1}, dada vuelta`);
-  p.style.transform='translateY(-104%) rotateY(180deg)';
-  p.innerHTML=`<span class="f"><span class="ph">${photo(x.f)}</span><b>${esc(x.m)}</b><small>${esc(x.p)}</small></span><span class="b"><span class="b-n">${i+1}</span><span class="b-t">${nom(x.atras||'')}</span><span class="b-d">${esc(x.fecha||'')}</span></span>`;
-  $('pile').append(p);$('count').textContent='Imprimiendo…';
+  const x=M[i],o=otra(i),p=document.createElement('button'),cam=$('camara'),sec=$('s-fotos'),v=o?'':' rotateY(180deg)';
+  p.className='print'+(o?' flip':'');p.type='button';p.dataset.i=i;p.setAttribute('aria-label',o?x.m+', otra foto':`Foto ${i+1}, dada vuelta`);
+  p.style.transform='translateY(-104%)'+v;p.style.visibility='hidden';
+  p.innerHTML=caras(i);
+  const sal=document.createElement('div');sal.className='sal';sal.append(p);$('pile').append(sal);$('count').textContent=o?'Una fotito más…':'Imprimiendo…';
   // Primero el flash de la cámara y recién después sale la foto
   const fl=$('flash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
   sec.classList.remove('flash');void sec.offsetWidth;sec.classList.add('flash');cam.classList.add('dispara');
-  setTimeout(()=>{p.style.transition='transform 1.5s cubic-bezier(.35,.1,.5,1)';p.style.transform='translateY(0) rotateY(180deg)'},RM?0:700);
-  setTimeout(()=>{p.style.transition='';p.style.transform=`translateY(22px) rotate(${rot(i)}deg) rotateY(180deg)`;cam.classList.remove('dispara')},RM?10:2260);
-  setTimeout(()=>{p.classList.add('top');$('count').textContent=i?'Tocala para darla vuelta':'Tocá la foto para darla vuelta'},RM?20:2630);
+  const t0=o?380:700,dur=o?850:1500,t1=t0+dur+60;
+  setTimeout(()=>{p.style.visibility='';p.style.transition=`transform ${dur}ms cubic-bezier(.35,.1,.5,1)`;p.style.transform='translateY(0)'+v},RM?0:t0);
+  setTimeout(()=>{sal.classList.add('fuera');p.style.transition='';p.style.transform=p._r=`${reposo(p)} rotate(${o?-rot(i)/2:rot(i)}deg)${v}`;cam.classList.remove('dispara')},RM?10:t1);
+  setTimeout(()=>{
+    if(o)return vista(p,i);
+    p.classList.add('top');$('count').textContent=i?'Tocala para darla vuelta':'Tocá la foto para darla vuelta';
+  },RM?20:t1+370);
 }
+// La foto ya se ve de frente: si el mes tiene más fotos, salen solas; si no, espera el toque
+function vista(p,i){
+  if(i<N-1&&otra(i+1)){p.classList.remove('top');setTimeout(()=>imprimir(i+1),RM?0:o_espera);return}
+  p.classList.add('top');
+  $('count').innerHTML=(i<N-1?`${i+1} de ${N} · tocala de nuevo y sale la siguiente`:'Bajá, que hay algo más')+(i?'<span>Deslizá a la derecha para ver las anteriores</span>':'');
+  if(i===N-1){$('s-carta').hidden=false;setTimeout(()=>bajar($('s-carta')),RM?0:3200)}
+}
+const o_espera=1100; // cuánto se mira cada foto antes de que salga la otra del mismo mes
 $('pile').addEventListener('click',e=>{
+  if(arrastre){arrastre=false;return}
+  const todas=[...$('pile').querySelectorAll('.print')];
+  if(aparte){ // mirando fotos anteriores: tocar la de arriba la da vuelta para leer lo de atrás
+    const r=todas[todas.length-1-aparte],j=+r.dataset.i;if(e.target.closest('.print')!==r||otra(j))return;
+    r.classList.toggle('flip');r.style.transform=r._r=`${reposo(r)} rotate(${-rot(j)/2}deg)${r.classList.contains('flip')?'':' rotateY(180deg)'}`;return}
   const p=e.target.closest('.print.top');if(!p)return;
   const i=+p.dataset.i;
   if(!p.classList.contains('flip')){
-    p.classList.add('flip');p.setAttribute('aria-label',M[i].m+(M[i].p?': '+M[i].p:''));p.style.transform=`translateY(22px) rotate(${-rot(i)/2}deg)`;
-    $('count').textContent=i<N-1?`${i+1} de ${N} · tocala de nuevo y sale la siguiente`:'Bajá, que hay algo más';
-    if(i===N-1){$('s-carta').hidden=false;setTimeout(()=>bajar($('s-carta')),RM?0:3200)}
+    p.classList.add('flip');p.setAttribute('aria-label',M[i].m+(M[i].p?': '+M[i].p:''));p.style.transform=p._r=`${reposo(p)} rotate(${-rot(i)/2}deg)`;
+    vista(p,i);
   }else if(i<N-1){
-    p.classList.remove('top');
-    p.style.transform=`translateX(${i%2?-230:230}%) translateY(60px) rotate(${i%2?-24:24}deg)`;setTimeout(()=>p.remove(),800);
-    setTimeout(()=>imprimir(i+1),RM?0:350);
+    p.classList.remove('top');imprimir(i+1); // la foto queda en la pila y la nueva sale y se apoya encima
   }
 });
+
+// Repaso: las fotos quedan apiladas. Deslizando a la derecha, la de arriba sale hacia ese lado y se ve la anterior;
+// deslizando a la izquierda vuelve y queda encima. No se puede ir más adelante de la última que se imprimió.
+let aparte=0,arrastre=false,antes='';
+function repasar(dir){ // dir 1 = para atrás, -1 = para adelante
+  const todas=[...$('pile').querySelectorAll('.print')],ult=todas[todas.length-1];
+  if(!ult||!ult.classList.contains('top'))return; // mientras imprime no se puede
+  if(dir>0){
+    if(aparte>=todas.length-1)return;
+    if(!aparte)antes=$('count').innerHTML;
+    const q=todas[todas.length-1-aparte];q.style.transform=`translateX(${innerWidth+40}px) rotate(14deg) ${q._r}`;aparte++;
+  }else{
+    if(!aparte)return;
+    aparte--;const q=todas[todas.length-1-aparte];q.style.transform=q._r;
+  }
+  const j=+todas[todas.length-1-aparte].dataset.i;
+  $('count').innerHTML=aparte?`${j+1} de ${N} · ${esc(M[j].m)}<span>Deslizá a la izquierda para volver</span>`:antes;
+}
+{let x0=null,y0=0;const sec=$('s-fotos');
+  sec.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;arrastre=false});
+  sec.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){arrastre=true;setTimeout(()=>arrastre=false,350);repasar(dx>0?1:-1)}});
+  sec.addEventListener('pointercancel',()=>x0=null);
+}
 
 // 5) La carta: se toca la estampa, se abre el sobre y sale el papel
 $('stamp').addEventListener('click',()=>{
