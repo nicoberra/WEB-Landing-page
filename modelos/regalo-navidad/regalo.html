@@ -635,8 +635,8 @@ function imprimir(i){
   p.innerHTML=caras(i);
   const sal=document.createElement('div');sal.className='sal';sal.append(p);$('pile').append(sal);$('count').textContent=o?'Una fotito más…':'Imprimiendo…';
   // Primero se aprieta el botón rojo, enseguida el flash, y recién después sale la foto
-  const ap=RM?0:(o?150:240),t0=ap+(o?380:700),dur=o?850:1500,t1=t0+dur+60;
-  sec.classList.add('imprime');
+  const ap=RM?0:(o?90:240),t0=ap+(o?160:700),dur=o?620:1500,t1=t0+dur+60; // las del mismo mes salen una por segundo
+  clearTimeout(finImp);sec.classList.add('imprime');
   cam.classList.add('aprieta');setTimeout(()=>cam.classList.remove('aprieta'),ap+90);
   setTimeout(()=>{
     const fl=$('flash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
@@ -644,20 +644,21 @@ function imprimir(i){
     $('cam-n').textContent=String(N-i-1).padStart(2,'0');
   },ap);
   setTimeout(()=>{p.style.visibility='';p.style.transition=`transform ${dur}ms cubic-bezier(.35,.1,.5,1)`;p.style.transform='translateY(0)'+v},RM?0:t0);
-  setTimeout(()=>{sal.classList.add('fuera','arriba');setTimeout(()=>{sec.classList.remove('imprime');sal.classList.remove('arriba')},RM?0:850);p.style.transition='';p.style.transform=p._r=`${reposo(p)} rotate(${o?-rot(i)/2:rot(i)}deg)${v}`;cam.classList.remove('dispara')},RM?10:t1);
+  setTimeout(()=>{sal.classList.add('fuera','arriba');finImp=setTimeout(()=>sec.classList.remove('imprime'),RM?0:850);setTimeout(()=>sal.classList.remove('arriba'),RM?0:850);p.style.transition='';p.style.transform=p._r=`${reposo(p)} rotate(${o?-rot(i)/2:rot(i)}deg)${v}`;cam.classList.remove('dispara')},RM?10:t1);
   setTimeout(()=>{
     if(o)return vista(p,i);
     p.classList.add('top');$('count').textContent=i?'Tocala para darla vuelta':'Tocá la foto para darla vuelta';
-  },RM?20:t1+370);
+  },RM?20:t1+(o?90:370));
 }
+let finImp=0;
 // La foto ya se ve de frente: si el mes tiene más fotos, salen solas; si no, espera el toque
 function vista(p,i){
-  if(i<N-1&&otra(i+1)){p.classList.remove('top');setTimeout(()=>imprimir(i+1),RM?0:o_espera);return}
+  if(i<N-1&&otra(i+1)){p.classList.remove('top');setTimeout(()=>imprimir(i+1),RM?0:(otra(i)?0:o_espera));return}
   p.classList.add('top');
   $('count').innerHTML=(i<N-1?`${i+1} de ${N} · tocala de nuevo y sale la siguiente`:'Bajá, que hay algo más')+(i?'<span>Deslizá a la derecha para ver las anteriores</span>':'');
   if(i===N-1){$('s-carta').hidden=false;setTimeout(()=>bajar($('s-carta')),RM?0:3200)}
 }
-const o_espera=1100; // cuánto se mira cada foto antes de que salga la otra del mismo mes
+const o_espera=900; // espera a que la primera termine de darse vuelta // cuánto se mira cada foto antes de que salga la otra del mismo mes
 $('pile').addEventListener('click',e=>{
   if(arrastre){arrastre=false;return}
   const todas=[...$('pile').querySelectorAll('.print')];
