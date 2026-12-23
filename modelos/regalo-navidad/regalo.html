@@ -519,7 +519,7 @@ addEventListener('keydown',e=>{if(pre.hidden)return;if(e.key==='ArrowRight')segu
 
 // 2) Cuenta regresiva (con #espiar se saltea)
 const wait=$('wait');let activo=false;
-$('w-title').innerHTML=nom('Te preparé un regalo So, pero vas a tener que esperar');
+$('w-title').innerHTML='Te preparé un regalo <span style="white-space:nowrap">'+nom('So')+',</span> pero vas a tener que esperar'; // «So», el corazón y la coma van siempre juntos
 const pad=n=>String(n).padStart(2,'0');
 function cuenta(){
   if(activo)return;
