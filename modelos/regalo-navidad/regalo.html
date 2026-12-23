@@ -28,8 +28,12 @@ body.quieta{overflow:hidden}
 /* Entrada: cuenta regresiva y paquete */
 .full{position:fixed;inset:0;z-index:30;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(120% 80% at 50% 25%,#1a4433,#081a12)}
 .full[hidden]{display:none}
-#wait .lock{width:110px}
-#wait h1{font-size:clamp(30px,8vw,46px);margin-top:10px}
+#wait{overflow:hidden}#wait>*{position:relative;z-index:1}
+#wait .arbol{position:absolute;z-index:0;left:50%;bottom:-2%;translate:-50% 0;height:96%;width:auto;max-width:none;opacity:.34;pointer-events:none}
+#wait .arbol .es{filter:drop-shadow(0 0 8px rgba(243,207,122,.9))}
+@media (prefers-reduced-motion:no-preference){#wait .arbol .lu{animation:titila 2.6s ease-in-out infinite}#wait .arbol .es{animation:titila 3.4s ease-in-out infinite}}
+@keyframes titila{0%,100%{opacity:1}50%{opacity:.25}}
+#wait h1{font-size:clamp(30px,8vw,46px);margin-top:10px;text-shadow:0 2px 14px rgba(6,20,14,.8)}
 #wait p{color:var(--soft);margin:0;max-width:30ch}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 8px;width:min(100%,480px)}
 .cd div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px 2px 10px}
@@ -43,7 +47,7 @@ body.quieta{overflow:hidden}
 .gift g{transform-box:fill-box;transform-origin:50% 50%}
 #r-mono g{transform-box:view-box;transform-origin:0 0}
 #r-tag g{transform-box:view-box;transform-origin:0 0}
-@media (prefers-reduced-motion:no-preference){.gift,#wait .lock{animation:bob 2.4s ease-in-out infinite}}
+@media (prefers-reduced-motion:no-preference){.gift{animation:bob 2.4s ease-in-out infinite}}
 
 /* Mensaje del principio y paquete */
 #pre{position:fixed;inset:0;z-index:30;perspective:1200px;overflow:hidden;background:#081a12;transition:opacity .7s ease .5s}
@@ -277,8 +281,12 @@ body.quieta{overflow:hidden}
 <button id="musica" type="button" aria-label="Pausar la música" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><i></i><i></i><i></i></button>
 
 <div id="wait" class="full" hidden>
-  <svg class="lock" viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="46" width="88" height="66" rx="8" fill="#c8323a"/><rect x="16" y="46" width="88" height="10" fill="#9e1f28"/><rect x="10" y="34" width="100" height="18" rx="6" fill="#d63c44"/><rect x="53" y="34" width="14" height="78" fill="#e2b860"/><path d="M60 34 C40 4 18 16 38 32 M60 34 C80 4 102 16 82 32" stroke="#e2b860" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="60" cy="80" r="13" fill="#0c2219" stroke="#e2b860" stroke-width="3"/><rect x="57" y="78" width="6" height="12" rx="2" fill="#e2b860"/></svg>
-  <h1 id="w-title">Todavía no se puede abrir</h1>
+  <svg class="arbol" viewBox="0 0 300 440" aria-hidden="true"><defs><linearGradient id="aV" x1="0" x2="1"><stop offset="0" stop-color="#1c5a40"/><stop offset=".5" stop-color="#2a7553"/><stop offset="1" stop-color="#174a34"/></linearGradient></defs>
+<rect x="136" y="388" width="28" height="44" rx="4" fill="#5a3a22"/>
+<path d="M150 250L20 400Q150 430 280 400Z" fill="url(#aV)"/><path d="M150 180L44 322Q150 350 256 322Z" fill="url(#aV)"/><path d="M150 116L70 246Q150 270 230 246Z" fill="url(#aV)"/><path d="M150 60L96 176Q150 196 204 176Z" fill="url(#aV)"/><path d="M150 22L120 112Q150 126 180 112Z" fill="url(#aV)"/>
+<path d="M124 88Q150 116 176 88" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><path d="M98 146Q150 174 202 146" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><path d="M70 208Q150 236 230 208" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><path d="M42 276Q150 304 258 276" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><path d="M18 346Q150 374 282 346" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><circle class="lu" cx="133" cy="96" r="3.4" fill="#f3cf7a" style="animation-delay:0.00s"/><circle class="lu" cx="150" cy="102" r="3.4" fill="#e2564e" style="animation-delay:0.37s"/><circle class="lu" cx="167" cy="96" r="3.4" fill="#fbf4e6" style="animation-delay:0.74s"/><circle class="lu" cx="111" cy="152" r="3.4" fill="#f3cf7a" style="animation-delay:1.11s"/><circle class="lu" cx="137" cy="159" r="3.4" fill="#8fd3b0" style="animation-delay:1.48s"/><circle class="lu" cx="163" cy="159" r="3.4" fill="#f3cf7a" style="animation-delay:1.85s"/><circle class="lu" cx="189" cy="152" r="3.4" fill="#e2564e" style="animation-delay:2.22s"/><circle class="lu" cx="81" cy="212" r="3.4" fill="#fbf4e6" style="animation-delay:2.59s"/><circle class="lu" cx="104" cy="217" r="3.4" fill="#f3cf7a" style="animation-delay:0.36s"/><circle class="lu" cx="127" cy="221" r="3.4" fill="#8fd3b0" style="animation-delay:0.73s"/><circle class="lu" cx="150" cy="222" r="3.4" fill="#f3cf7a" style="animation-delay:1.10s"/><circle class="lu" cx="173" cy="221" r="3.4" fill="#e2564e" style="animation-delay:1.47s"/><circle class="lu" cx="196" cy="217" r="3.4" fill="#fbf4e6" style="animation-delay:1.84s"/><circle class="lu" cx="219" cy="212" r="3.4" fill="#f3cf7a" style="animation-delay:2.21s"/><circle class="lu" cx="54" cy="279" r="3.4" fill="#8fd3b0" style="animation-delay:2.58s"/><circle class="lu" cx="78" cy="284" r="3.4" fill="#f3cf7a" style="animation-delay:0.35s"/><circle class="lu" cx="102" cy="287" r="3.4" fill="#e2564e" style="animation-delay:0.72s"/><circle class="lu" cx="126" cy="289" r="3.4" fill="#fbf4e6" style="animation-delay:1.09s"/><circle class="lu" cx="150" cy="290" r="3.4" fill="#f3cf7a" style="animation-delay:1.46s"/><circle class="lu" cx="174" cy="289" r="3.4" fill="#8fd3b0" style="animation-delay:1.83s"/><circle class="lu" cx="198" cy="287" r="3.4" fill="#f3cf7a" style="animation-delay:2.20s"/><circle class="lu" cx="222" cy="284" r="3.4" fill="#e2564e" style="animation-delay:2.57s"/><circle class="lu" cx="246" cy="279" r="3.4" fill="#fbf4e6" style="animation-delay:0.34s"/><circle class="lu" cx="29" cy="348" r="3.4" fill="#f3cf7a" style="animation-delay:0.71s"/><circle class="lu" cx="51" cy="352" r="3.4" fill="#8fd3b0" style="animation-delay:1.08s"/><circle class="lu" cx="73" cy="355" r="3.4" fill="#f3cf7a" style="animation-delay:1.45s"/><circle class="lu" cx="95" cy="358" r="3.4" fill="#e2564e" style="animation-delay:1.82s"/><circle class="lu" cx="117" cy="359" r="3.4" fill="#fbf4e6" style="animation-delay:2.19s"/><circle class="lu" cx="139" cy="360" r="3.4" fill="#f3cf7a" style="animation-delay:2.56s"/><circle class="lu" cx="161" cy="360" r="3.4" fill="#8fd3b0" style="animation-delay:0.33s"/><circle class="lu" cx="183" cy="359" r="3.4" fill="#f3cf7a" style="animation-delay:0.70s"/><circle class="lu" cx="205" cy="358" r="3.4" fill="#e2564e" style="animation-delay:1.07s"/><circle class="lu" cx="227" cy="355" r="3.4" fill="#fbf4e6" style="animation-delay:1.44s"/><circle class="lu" cx="249" cy="352" r="3.4" fill="#f3cf7a" style="animation-delay:1.81s"/><circle class="lu" cx="271" cy="348" r="3.4" fill="#8fd3b0" style="animation-delay:2.18s"/>
+<path class="es" d="M150 2l6.5 13.5 14.8 2-10.8 10.2 2.7 14.6L150 35.200l-13.200 7.100 2.700-14.600L128.700 17.500l14.800-2z" fill="#f3cf7a"/></svg>
+  <h1 id="w-title">Te preparé un regalo, pero vas a tener que esperar</h1>
   <p>Tu regalo está guardado y se abre solo en Navidad. Volvé cuando termine la cuenta.</p>
   <div class="cd"><div><b id="cd-d">0</b><span>días</span></div><div><b id="cd-h">0</b><span>horas</span></div><div><b id="cd-m">0</b><span>minutos</span></div><div><b id="cd-s">0</b><span>segundos</span></div></div>
   <p class="when">Se abre el 24 a la noche, a las 12 en punto</p>
@@ -511,7 +519,7 @@ addEventListener('keydown',e=>{if(pre.hidden)return;if(e.key==='ArrowRight')segu
 
 // 2) Cuenta regresiva (con #espiar se saltea)
 const wait=$('wait');let activo=false;
-$('w-title').innerHTML='Todavía no se puede abrir, '+nom(DATA.para);
+$('w-title').innerHTML=nom('Te preparé un regalo So, pero vas a tener que esperar');
 const pad=n=>String(n).padStart(2,'0');
 function cuenta(){
   if(activo)return;
