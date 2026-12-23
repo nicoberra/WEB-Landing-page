@@ -15,12 +15,10 @@
 :root{
   color-scheme:dark;
   --fondo:#141414;--papel:#1c1c1c;--papel2:#262626;--tinta:#fff;--suave:#b8b8b8;--linea:rgba(255,255,255,.1);
-  --azul:#FFD400;--azul-hondo:#ffdf4d;--azul-claro:rgba(255,212,0,.14);--sobre:#141414;
+  --azul:#5b7cff;--azul-hondo:#9db0ff;--azul-claro:rgba(91,124,255,.18);--sobre:#fff;
   --ok:#3fd07f;--ok-f:rgba(37,211,102,.14);--aviso:#ffb454;--aviso-f:rgba(255,160,40,.16);--mal:#ff6b62;--mal-f:rgba(255,80,70,.15);--viaje:#b79bff;--viaje-f:rgba(140,100,255,.18);--gris-f:#262626;
   --r:16px;--barra:68px;
 }
-/* Cada tienda con su color: San Ou amarillo, Virtual Shop rojo */
-body[data-tienda=vsb]{--azul:#e52222;--azul-hondo:#ff7a7a;--azul-claro:rgba(229,34,34,.18);--sobre:#fff}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.45 'Hanken Grotesk',system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
@@ -67,11 +65,6 @@ button{cursor:pointer}
 .flota{position:fixed;right:16px;bottom:calc(var(--barra) + env(safe-area-inset-bottom) + 14px);z-index:15;box-shadow:0 10px 24px -8px rgba(0,0,0,.8)}
 @media (min-width:900px){.flota{position:static;box-shadow:none}}
 
-/* Selector de tienda: un solo panel para las dos */
-.tope{max-width:980px;margin:0 auto;padding:14px 16px 0}
-.tiendas{display:flex;gap:6px;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:5px}
-.tiendas button{flex:1;min-height:46px;border:0;border-radius:10px;background:none;color:var(--suave);font-weight:700;font-size:16px;transition:background-color .18s,color .18s}
-.tiendas button[aria-pressed=true]{background:var(--azul);color:var(--sobre)}
 /* Cuadrados de la pantalla de inicio (como el panel de San Ou) */
 .azulejos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
 .azulejo{position:relative;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px 6px;background:var(--papel);border:1px solid var(--linea);border-radius:18px;font-weight:700;font-size:15px;line-height:1.15;text-align:center;transition:transform .12s,border-color .18s}
@@ -81,7 +74,10 @@ button{cursor:pointer}
 .azulejo.fuerte{background:var(--azul);border-color:var(--azul);color:var(--sobre)}
 .azulejo.fuerte svg{color:var(--sobre)}
 .azulejo .bd{position:absolute;top:8px;right:8px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#ff4d4d;color:#fff;font-size:13px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
-@media (min-width:900px){.tope{padding:22px 32px 0}.azulejos{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:900px){.azulejos{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.colores{display:flex;gap:10px;flex-wrap:wrap}
+.colores button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;background:var(--c)}
+.colores button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--c)}
 /* Pedidos: una tarjeta por pedido con el botón del paso que sigue */
 .pila{display:grid;gap:10px}
 .ped{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden}
@@ -202,7 +198,6 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     <button data-ir="productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Productos</button>
     <button data-ir="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Caja</button>
   </nav>
-  <header class="tope"><div class="tiendas" id="tiendas" role="group" aria-label="Elegir tienda"></div></header>
   <main class="vista" id="vista" tabindex="-1"></main>
 </div>
 <dialog id="ventana" aria-labelledby="v-titulo"></dialog>
@@ -229,11 +224,10 @@ let avisoT;function avisar(t,mal){const a=$('aviso');a.textContent=t;a.className
 // ───────── Datos ─────────
 // Hoy se guardan en este navegador. Para pasar a Google Sheets (o a Supabase) se cambia SOLO este bloque:
 // leer() y guardar() pasan a llamar al servidor y el resto del panel queda igual.
-// Un solo panel para las dos tiendas: cada una guarda lo suyo por separado
-const TIENDAS=[['sanou','San Ou'],['vsb','Virtual Shop']];
-let tienda=(()=>{try{const t=localStorage.getItem('crm-nbstudio-tienda');return TIENDAS.some(x=>x[0]===t)?t:'sanou'}catch(e){return 'sanou'}})();
-const CLAVE=()=>'crm-nbstudio-v2-'+tienda;
-function cambiarTienda(t){if(t===tienda)return;tienda=t;try{localStorage.setItem('crm-nbstudio-tienda',t)}catch(e){}cerrar();DB.leer();ir('hoy')}
+const CLAVE=()=>'crm-nbstudio-v3';
+// Color del negocio: cada cliente elige el suyo en Ajustes (color fuerte y color de la letra que va encima)
+const COLORES={Azul:['#5b7cff','#fff'],Amarillo:['#FFD400','#141414'],Rojo:['#e52222','#fff'],Verde:['#2fd27a','#0b2e1a'],Rosa:['#ff7ab8','#3a0a22'],Naranja:['#ff8a3d','#2e1300']};
+function pintarColor(){const c=COLORES[D().ajustes.color]||COLORES.Azul,b=document.body.style,h=c[0];b.setProperty('--azul',h);b.setProperty('--sobre',c[1]);b.setProperty('--azul-hondo',`color-mix(in srgb,${h} 72%,#fff)`);b.setProperty('--azul-claro',`color-mix(in srgb,${h} 18%,transparent)`)}
 const DB={
   d:null,
   leer(){try{this.d=JSON.parse(localStorage.getItem(CLAVE()))}catch(e){this.d=null}if(!this.d||!this.d.productos)this.d=datosDePrueba();return this.d},
@@ -241,14 +235,14 @@ const DB={
 };
 function datosDePrueba(){
   const P=(nombre,precio,costo,stock)=>({id:uid(),nombre,precio,costo,stock});
-  const productos=[P('Producto de prueba 1',18500,9200,24),P('Producto de prueba 2',42000,23500,9),P('Producto de prueba 3',14900,6800,3),P('Producto de prueba 4',9800,4100,0),P('Producto de prueba 5',56000,31000,6),P('Producto de prueba 6',11500,5200,15)];
+  const productos=[P('Remera lisa algodón',18500,9200,24),P('Buzo canguro',42000,23500,9),P('Gorra bordada',14900,6800,3),P('Medias pack x3',9800,4100,0),P('Mochila urbana',56000,31000,6),P('Taza esmaltada',11500,5200,15)];
   const C=(nombre,tel,nota)=>({id:uid(),nombre,tel,nota:nota||'',seguir:'',seguirNota:''});
-  const clientes=[C('Cliente de prueba 1','11 5555-0101','Prefiere retirar'),C('Cliente de prueba 2','11 5555-0102'),C('Cliente de prueba 3','11 5555-0103','Compra para regalar'),C('Cliente de prueba 4','11 5555-0104'),C('Cliente de prueba 5','11 5555-0105')];
+  const clientes=[C('Carla Méndez','11 5555-0101','Prefiere retirar'),C('Julián Paz','11 5555-0102'),C('Rocío Ibarra','11 5555-0103','Compra para regalar'),C('Martín Sosa','11 5555-0104'),C('Lucía Ferro','11 5555-0105')];
   const dia=n=>{const d=new Date();d.setDate(d.getDate()-n);d.setHours(10+n%8,15,0,0);return d.toISOString()};
   let n=100;const O=(dias,c,items,estado,cobrado,medio,envio=0)=>({id:uid(),n:++n,fecha:dia(dias),clienteId:clientes[c].id,items:items.map(([i,cant])=>({pid:productos[i].id,nombre:productos[i].nombre,cant,precio:productos[i].precio,costo:productos[i].costo})),descuento:0,envio,estado,cobrado,medio,nota:''});
   const pedidos=[O(34,0,[[0,2]],'Entregado',true,'Efectivo'),O(21,1,[[1,1],[5,2]],'Entregado',true,'Transferencia',3500),O(12,2,[[4,1]],'Entregado',true,'Mercado Pago'),O(6,3,[[0,1],[2,1]],'Entregado',true,'Efectivo'),O(3,0,[[5,4]],'En camino',true,'Mercado Pago',3500),O(2,4,[[1,1]],'Confirmado',false,'Transferencia'),O(1,1,[[0,3]],'Confirmado',true,'Mercado Pago',3500),O(0,2,[[2,1],[5,1]],'Pendiente',false,'Transferencia'),O(0,3,[[4,1]],'Pendiente',false,'Efectivo')];
-  clientes[2].seguir=hoyISO();clientes[2].seguirNota='Avisarle cuando entre el producto 4';
-  return {productos,clientes,pedidos,ajustes:{negocio:(TIENDAS.find(x=>x[0]===tienda)||[])[1]||'Mi negocio',stockMin:3},prueba:true};
+  clientes[2].seguir=hoyISO();clientes[2].seguirNota='Avisarle cuando entren las medias';
+  return {productos,clientes,pedidos,ajustes:{negocio:'Tienda de prueba',stockMin:3,color:'Azul'},prueba:true};
 }
 const D=()=>DB.d;
 const cliente=id=>D().clientes.find(c=>c.id===id);
@@ -263,7 +257,7 @@ let seccion='hoy',filtro={pedidos:'Todos',productos:'Todos',q:''};
 function ir(s,f){seccion=s;filtro.q='';if(f)filtro[s]=f;pintar();$('vista').focus({preventScroll:true});scrollTo(0,0)}
 function pintar(){
   document.querySelectorAll('.nav button').forEach(b=>b.dataset.ir===seccion?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  document.body.dataset.tienda=tienda;$('tiendas').innerHTML=TIENDAS.map(([id,n])=>`<button aria-pressed="${id===tienda}" data-tienda="${id}">${n}</button>`).join('');
+  pintarColor();
   $('negocio').textContent=D().ajustes.negocio;$('prueba').classList.toggle('oculto',!D().prueba);
   $('vista').innerHTML=VISTAS[seccion]();
 }
@@ -439,7 +433,7 @@ function bajar(que){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+F[que]().map(r=>r.map(cel).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=`${que}-${hoyISO()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);avisar('Archivo descargado');
 }
 function ajustes(){
-  abrir('Ajustes',`<div class="campo"><label for="a-neg">Nombre del negocio</label><input id="a-neg" value="${hx(D().ajustes.negocio)}"></div><div class="campo"><label for="a-min">Avisar poco stock cuando queden</label><input id="a-min" inputmode="numeric" value="${D().ajustes.stockMin}"><small>Unidades o menos</small></div>`,
+  abrir('Ajustes',`<div class="campo"><label for="a-neg">Nombre del negocio</label><input id="a-neg" value="${hx(D().ajustes.negocio)}"></div><div class="campo"><label for="a-min">Avisar poco stock cuando queden</label><input id="a-min" inputmode="numeric" value="${D().ajustes.stockMin}"><small>Unidades o menos</small></div><div class="campo"><span class="rotulo">Color del negocio</span><div class="colores" role="group" aria-label="Color del negocio">${Object.entries(COLORES).map(([n,c])=>`<button type="button" style="--c:${c[0]}" aria-label="${n}" aria-pressed="${(D().ajustes.color||'Azul')===n}" data-acc="color" data-id="${n}"></button>`).join('')}</div></div>`,
     `<button class="btn btn-p" data-acc="guardarAjustes">Guardar</button><button class="btn btn-mal" data-acc="vaciar">Empezar de cero</button>`);
 }
 function guardarAjustes(){D().ajustes.negocio=$('a-neg').value.trim().slice(0,40)||'Mi negocio';D().ajustes.stockMin=Math.floor(num($('a-min').value));if(DB.guardar()){cerrar();avisar('Ajustes guardados');pintar()}}
@@ -454,12 +448,12 @@ $('ventana').addEventListener('click',e=>{if(e.target===$('ventana'))cerrar()});
 // ───────── Toques ─────────
 const ACC={nuevoPedido:()=>nuevoPedido(),verPedido,borrarPedido,guardarPedido,verCliente,editarCliente,guardarCliente,borrarCliente,guardarSeguir,pedidoDe:id=>nuevoPedido(id),editarProducto,guardarProducto,borrarProducto,bajar,ajustes,guardarAjustes,vaciar,cerrar,
   estado:(id,el)=>cambiarEstado(id,el.dataset.v),
+  color:id=>{D().ajustes.color=id;if(DB.guardar()){pintarColor();document.querySelectorAll('.colores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))}},
   paso:(id,el)=>cambiarEstado(id,el.dataset.v,true),
   cobrar:id=>{const p=D().pedidos.find(x=>x.id===id);if(!p)return;p.cobrado=true;if(DB.guardar()){avisar('Marcado como cobrado');pintar()}},
   mas:id=>{leerNuevo();const p=D().productos.find(x=>x.id===id);np.items[id]=Math.min(p.stock,(np.items[id]||0)+1);pintarNuevo()},
   menos:id=>{leerNuevo();np.items[id]=Math.max(0,(np.items[id]||0)-1);pintarNuevo()}};
 document.addEventListener('click',e=>{
-  const ti=e.target.closest('.tiendas button');if(ti)return cambiarTienda(ti.dataset.tienda);
   const n=e.target.closest('[data-ir]');if(n)return ir(n.dataset.ir);
   const f=e.target.closest('[data-filtro]');if(f){filtro[f.dataset.filtro]=f.dataset.v;return pintar()}
   const pe=e.target.closest('[data-periodo]');if(pe){periodo=pe.dataset.periodo;return pintar()}
