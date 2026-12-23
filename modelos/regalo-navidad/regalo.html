@@ -29,15 +29,16 @@ body.quieta{overflow:hidden}
 .full{position:fixed;inset:0;z-index:30;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(120% 80% at 50% 25%,#1a4433,#081a12)}
 .full[hidden]{display:none}
 #wait{overflow:hidden}#wait>*{position:relative;z-index:3}
-#wait .arbol{position:absolute;z-index:1;left:50%;bottom:-2%;translate:-50% 0;height:96%;width:auto;max-width:none;pointer-events:none}
-#wait .trineo{position:absolute;z-index:2;left:0;top:0;width:min(46vw,210px);height:auto;pointer-events:none;filter:drop-shadow(0 0 8px rgba(251,244,230,.3));transform:translate(calc(50vw - 50%),5vh) rotate(-3deg);will-change:transform}
-#wait .arbol .es{filter:drop-shadow(0 0 8px rgba(243,207,122,.9))}
-@media (prefers-reduced-motion:no-preference){#wait .arbol .lu{animation:titila 2.6s ease-in-out infinite}#wait .arbol .es{animation:titila 3.4s ease-in-out infinite}}
-@keyframes titila{0%,100%{opacity:1}50%{opacity:.25}}
+#wait .arbol{position:absolute;z-index:1;left:50%;bottom:-3%;translate:-50% 0;height:97%;aspect-ratio:360/500;width:auto;max-width:none;pointer-events:none;filter:brightness(.6) saturate(.9)}
+#wait .tr{position:absolute;left:0;top:0;height:auto;color:#fbf4e6;opacity:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 6px rgba(251,244,230,.35))}
+#wait .reno{width:min(15vw,60px)}#wait .trin{width:min(25vw,100px)}
+#wait .rienda{position:absolute;left:0;top:0;height:1.2px;background:#fbf4e6;opacity:0;transform-origin:0 50%;pointer-events:none}
+#wait p,#wait h1{text-shadow:0 1px 10px rgba(4,16,11,.95),0 0 3px rgba(4,16,11,.8)}
+.cd div{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 #wait h1{font-size:clamp(30px,8vw,46px);margin-top:10px;text-shadow:0 2px 14px rgba(6,20,14,.8)}
 #wait p{color:var(--soft);margin:0;max-width:30ch}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 8px;width:min(100%,480px)}
-.cd div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:14px 2px 10px}
+.cd div{background:rgba(10,32,24,.55);border:1px solid var(--line);border-radius:16px;padding:14px 2px 10px}
 .cd b{display:block;font:500 clamp(32px,9vw,52px)/1 var(--serif);font-variant-numeric:tabular-nums}
 .cd span{font-size:13px;color:var(--soft)}
 .when{color:var(--gold);font-weight:600;margin-top:8px}
@@ -282,15 +283,7 @@ body.quieta{overflow:hidden}
 <button id="musica" type="button" aria-label="Pausar la música" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><i></i><i></i><i></i></button>
 
 <div id="wait" class="full" hidden>
-  <svg class="trineo" viewBox="0 0 330 96" aria-hidden="true"><defs><g id="reno"><ellipse cx="30" cy="30" rx="16" ry="7"/><path d="M41 26L50 12 55 16 46 33Z"/><ellipse cx="55" cy="12" rx="6.500" ry="3.600" transform="rotate(-14 55 12)"/><path d="M14 27l-5-4" /><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M52 9L50 1M50.500 5L46 3M55 8L56 0M55.700 4L60 2"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.600"><path d="M41 33L51 43M38 34L43 47M20 33L9 42M23 34L18 47M14 28L9 24"/></g></g></defs>
-<g fill="currentColor" color="#fbf4e6"><use href="#reno" x="250" y="6"/><use href="#reno" x="188" y="14"/><use href="#reno" x="126" y="22"/>
-<path d="M118 62L296 36" fill="none" stroke="currentColor" stroke-width="1.100" opacity=".8"/>
-<g transform="translate(22 34)"><circle cx="20" cy="14" r="13"/><ellipse cx="44" cy="16" rx="11" ry="13"/><circle cx="48" cy="-2" r="6.500"/><path d="M42-5Q48-19 59-10L54-3Z"/><circle cx="60" cy="-10" r="2.600"/><path d="M52 12L96 28" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>
-<path d="M2 18Q2 40 22 40H66Q80 40 82 24L84 10H70L68 24H16Q12 24 12 14Z"/><path d="M-4 50H70Q84 50 86 38M18 40V50M58 40V50" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></g></g></svg><svg class="arbol" viewBox="0 0 300 440" aria-hidden="true"><defs><linearGradient id="aV" x1="0" x2="1"><stop offset="0" stop-color="#164130"/><stop offset=".5" stop-color="#1b4a37"/><stop offset="1" stop-color="#153b2c"/></linearGradient></defs>
-<rect x="136" y="388" width="28" height="44" rx="4" fill="#2b3626"/>
-<path d="M150 250L20 400Q150 430 280 400Z" fill="url(#aV)"/><path d="M150 180L44 322Q150 350 256 322Z" fill="url(#aV)"/><path d="M150 116L70 246Q150 270 230 246Z" fill="url(#aV)"/><path d="M150 60L96 176Q150 196 204 176Z" fill="url(#aV)"/><path d="M150 22L120 112Q150 126 180 112Z" fill="url(#aV)"/>
-<g opacity=".5"><path d="M124 88Q150 116 176 88" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><path d="M98 146Q150 174 202 146" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><path d="M70 208Q150 236 230 208" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><path d="M42 276Q150 304 258 276" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><path d="M18 346Q150 374 282 346" stroke="#e2b860" stroke-opacity=".55" stroke-width="1.6" fill="none"/><circle class="lu" cx="133" cy="96" r="3.4" fill="#f3cf7a" style="animation-delay:0.00s"/><circle class="lu" cx="150" cy="102" r="3.4" fill="#e2564e" style="animation-delay:0.37s"/><circle class="lu" cx="167" cy="96" r="3.4" fill="#fbf4e6" style="animation-delay:0.74s"/><circle class="lu" cx="111" cy="152" r="3.4" fill="#f3cf7a" style="animation-delay:1.11s"/><circle class="lu" cx="137" cy="159" r="3.4" fill="#8fd3b0" style="animation-delay:1.48s"/><circle class="lu" cx="163" cy="159" r="3.4" fill="#f3cf7a" style="animation-delay:1.85s"/><circle class="lu" cx="189" cy="152" r="3.4" fill="#e2564e" style="animation-delay:2.22s"/><circle class="lu" cx="81" cy="212" r="3.4" fill="#fbf4e6" style="animation-delay:2.59s"/><circle class="lu" cx="104" cy="217" r="3.4" fill="#f3cf7a" style="animation-delay:0.36s"/><circle class="lu" cx="127" cy="221" r="3.4" fill="#8fd3b0" style="animation-delay:0.73s"/><circle class="lu" cx="150" cy="222" r="3.4" fill="#f3cf7a" style="animation-delay:1.10s"/><circle class="lu" cx="173" cy="221" r="3.4" fill="#e2564e" style="animation-delay:1.47s"/><circle class="lu" cx="196" cy="217" r="3.4" fill="#fbf4e6" style="animation-delay:1.84s"/><circle class="lu" cx="219" cy="212" r="3.4" fill="#f3cf7a" style="animation-delay:2.21s"/><circle class="lu" cx="54" cy="279" r="3.4" fill="#8fd3b0" style="animation-delay:2.58s"/><circle class="lu" cx="78" cy="284" r="3.4" fill="#f3cf7a" style="animation-delay:0.35s"/><circle class="lu" cx="102" cy="287" r="3.4" fill="#e2564e" style="animation-delay:0.72s"/><circle class="lu" cx="126" cy="289" r="3.4" fill="#fbf4e6" style="animation-delay:1.09s"/><circle class="lu" cx="150" cy="290" r="3.4" fill="#f3cf7a" style="animation-delay:1.46s"/><circle class="lu" cx="174" cy="289" r="3.4" fill="#8fd3b0" style="animation-delay:1.83s"/><circle class="lu" cx="198" cy="287" r="3.4" fill="#f3cf7a" style="animation-delay:2.20s"/><circle class="lu" cx="222" cy="284" r="3.4" fill="#e2564e" style="animation-delay:2.57s"/><circle class="lu" cx="246" cy="279" r="3.4" fill="#fbf4e6" style="animation-delay:0.34s"/><circle class="lu" cx="29" cy="348" r="3.4" fill="#f3cf7a" style="animation-delay:0.71s"/><circle class="lu" cx="51" cy="352" r="3.4" fill="#8fd3b0" style="animation-delay:1.08s"/><circle class="lu" cx="73" cy="355" r="3.4" fill="#f3cf7a" style="animation-delay:1.45s"/><circle class="lu" cx="95" cy="358" r="3.4" fill="#e2564e" style="animation-delay:1.82s"/><circle class="lu" cx="117" cy="359" r="3.4" fill="#fbf4e6" style="animation-delay:2.19s"/><circle class="lu" cx="139" cy="360" r="3.4" fill="#f3cf7a" style="animation-delay:2.56s"/><circle class="lu" cx="161" cy="360" r="3.4" fill="#8fd3b0" style="animation-delay:0.33s"/><circle class="lu" cx="183" cy="359" r="3.4" fill="#f3cf7a" style="animation-delay:0.70s"/><circle class="lu" cx="205" cy="358" r="3.4" fill="#e2564e" style="animation-delay:1.07s"/><circle class="lu" cx="227" cy="355" r="3.4" fill="#fbf4e6" style="animation-delay:1.44s"/><circle class="lu" cx="249" cy="352" r="3.4" fill="#f3cf7a" style="animation-delay:1.81s"/><circle class="lu" cx="271" cy="348" r="3.4" fill="#8fd3b0" style="animation-delay:2.18s"/></g>
-<path class="es" opacity=".6" d="M150 2l6.5 13.5 14.8 2-10.8 10.2 2.7 14.6L150 35.200l-13.200 7.100 2.700-14.600L128.700 17.500l14.800-2z" fill="#f3cf7a"/></svg>
+  <canvas class="arbol" id="w-pino" aria-hidden="true"></canvas><svg class="tr reno" viewBox="6 -2 58 52" aria-hidden="true"><g fill="currentColor"><ellipse cx="30" cy="30" rx="16" ry="7"/><path d="M41 26L50 12 55 16 46 33Z"/><ellipse cx="55" cy="12" rx="6.5" ry="3.6" transform="rotate(-14 55 12)"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M52 9L50 1M50.5 5L46 3M55 8L56 0M55.7 4L60 2"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"><path d="M41 33L51 43M38 34L43 47M20 33L9 42M23 34L18 47M14 28L9 24"/></g></g></svg><svg class="tr reno" viewBox="6 -2 58 52" aria-hidden="true"><g fill="currentColor"><ellipse cx="30" cy="30" rx="16" ry="7"/><path d="M41 26L50 12 55 16 46 33Z"/><ellipse cx="55" cy="12" rx="6.5" ry="3.6" transform="rotate(-14 55 12)"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M52 9L50 1M50.5 5L46 3M55 8L56 0M55.7 4L60 2"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"><path d="M41 33L51 43M38 34L43 47M20 33L9 42M23 34L18 47M14 28L9 24"/></g></g></svg><svg class="tr reno" viewBox="6 -2 58 52" aria-hidden="true"><g fill="currentColor"><ellipse cx="30" cy="30" rx="16" ry="7"/><path d="M41 26L50 12 55 16 46 33Z"/><ellipse cx="55" cy="12" rx="6.5" ry="3.6" transform="rotate(-14 55 12)"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M52 9L50 1M50.5 5L46 3M55 8L56 0M55.7 4L60 2"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"><path d="M41 33L51 43M38 34L43 47M20 33L9 42M23 34L18 47M14 28L9 24"/></g></g></svg><svg class="tr trin" viewBox="-8 -22 98 76" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="14" r="13"/><ellipse cx="44" cy="16" rx="11" ry="13"/><circle cx="48" cy="-2" r="6.5"/><path d="M42-5Q48-19 59-10L54-3Z"/><circle cx="60" cy="-10" r="2.6"/><path d="M2 18Q2 40 22 40H66Q80 40 82 24L84 10H70L68 24H16Q12 24 12 14Z"/><path d="M-4 50H70Q84 50 86 38M18 40V50M58 40V50" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></g></svg><i class="rienda"></i><i class="rienda"></i><i class="rienda"></i>
   <h1 id="w-title">Te preparé un regalo, pero vas a tener que esperar</h1>
   <p>Tu regalo está guardado y se abre solo en Navidad. Volvé cuando termine la cuenta.</p>
   <div class="cd"><div><b id="cd-d">0</b><span>días</span></div><div><b id="cd-h">0</b><span>horas</span></div><div><b id="cd-m">0</b><span>minutos</span></div><div><b id="cd-s">0</b><span>segundos</span></div></div>
@@ -526,24 +519,33 @@ addEventListener('keydown',e=>{if(pre.hidden)return;if(e.key==='ArrowRight')segu
 const wait=$('wait');let activo=false;
 $('w-title').innerHTML='Te preparé un regalo <span style="white-space:nowrap">'+nom('So')+',</span> pero vas a tener que esperar'; // «So», el corazón y la coma van siempre juntos
 const pad=n=>String(n).padStart(2,'0');
-// Papá Noel sube dando vueltas al árbol: pasa por delante, da la vuelta por atrás (el árbol lo tapa)
-// y al llegar arriba se va volando. Siempre por detrás de las letras.
+// Papá Noel sube dando vueltas al árbol. Los tres renos y el trineo van en fila, cada uno por el mismo
+// recorrido pero un poco más atrás: por eso la fila se curva, los renos doblan primero y el trineo los sigue.
+// Lo que está del lado de atrás queda tapado por el árbol. Siempre por detrás de las letras.
 let noel=false;
 function vueloNoel(){
-  const tr=document.querySelector('#wait .trineo');if(!tr||RM||noel)return;noel=true;
-  const SUBE=16000,SALE=2800,PAUSA=2500,V=3;let t0=0;
+  const ps=[...document.querySelectorAll('#wait .tr')],rs=[...document.querySelectorAll('#wait .rienda')];if(!ps.length||RM||noel)return;noel=true;
+  const V=3,FIN=V*2*Math.PI,INI=-Math.PI/2,SUBE=17000,OM=(FIN-INI)/SUBE,SALE=4200,PAUSA=2200,DIST=[0,.118,.236,.42]; // separación en la fila (parte del ancho)
+  let t0=0;
   const paso=ts=>{
     if(activo||wait.hidden)return;
     if(!t0)t0=ts;
-    const e=(ts-t0)%(SUBE+SALE+PAUSA),W=wait.clientWidth,H=wait.clientHeight,w=tr.clientWidth,h=tr.clientHeight;
-    const en=t=>{const a=t*V*2*Math.PI-Math.PI/2;return{x:W/2+W*(.56-.38*t)*Math.sin(a),y:H*(.86-.78*t),c:Math.cos(a)}};
-    let x,y,c,k,op=1;
-    if(e<SUBE){const t=e/SUBE,q=en(t);x=q.x;y=q.y+H*.022*q.c;c=q.c;k=(.95-.3*t)*(1+.2*c);op=Math.min(1,t*14)}
-    else if(e<SUBE+SALE){const u=(e-SUBE)/SALE,q=en(1);x=q.x+(W*1.2-q.x+w)*u*u;y=q.y-H*.1*u;c=1;k=.65}
-    else{x=-w*2;y=0;c=1;k=.65;op=0}
-    // En las puntas el trineo dobla: se va angostando, da la vuelta y recién ahí pasa para atrás (o para adelante)
-    const del=c>=0,giro=Math.max(-1,Math.min(1,c*2.4));tr.style.zIndex=del?2:0;tr.style.opacity=op*(del?1:.8);
-    tr.style.transform=`translate(${(x-w/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px) scale(${(k*giro).toFixed(3)},${k.toFixed(3)}) rotate(${(-7+3*c).toFixed(1)}deg)`;
+    const e=(ts-t0)%(SUBE+SALE+PAUSA),W=wait.clientWidth,H=wait.clientHeight,A=INI+e*OM;
+    const R=t=>W*(.56-.38*t),en=a=>{
+      if(a<=FIN){const t=Math.max(0,(a-INI)/(FIN-INI));return{x:W/2+R(t)*Math.sin(a),y:H*(.87-.79*t)+H*.024*Math.cos(a),c:Math.cos(a),t}}
+      const d=a-FIN;return{x:W/2+R(1)*d*1.5,y:H*.08+H*.024-H*.035*d,c:1,t:1}};
+    const t=Math.min(1,Math.max(0,(A-INI)/(FIN-INI))),pts=[];
+    ps.forEach((el,i)=>{
+      const a=A-DIST[i]*W*(.9-.3*t)/R(t),q=en(a),k=(.95-.32*q.t)*(1+.22*q.c),giro=Math.max(-1,Math.min(1,q.c*2.6)),del=q.c>=0;
+      const vis=a>=INI&&e<SUBE+SALE&&q.x<W+el.clientWidth,trote=i<3?Math.sin(ts/150+i*1.7):Math.sin(ts/420);
+      const x=q.x,y=q.y+trote*(i<3?2.2:1.2)*k;
+      el.style.zIndex=del?2:0;el.style.opacity=vis?(del?1:.85)*Math.min(1,(a-INI)*5):0;
+      el.style.transform=`translate(${(x-el.clientWidth/2).toFixed(1)}px,${(y-el.clientHeight/2).toFixed(1)}px) scale(${(k*giro).toFixed(3)},${k.toFixed(3)}) rotate(${(-8+trote*(i<3?4:1.5)).toFixed(1)}deg)`;
+      pts.push({x,y,del,vis,k});
+    });
+    rs.forEach((l,i)=>{const p=pts[i],q=pts[i+1],dx=p.x-q.x,dy=p.y-q.y;
+      l.style.opacity=p.vis&&q.vis?.55:0;l.style.zIndex=p.del&&q.del?2:0;l.style.width=Math.hypot(dx,dy).toFixed(1)+'px';
+      l.style.transform=`translate(${q.x.toFixed(1)}px,${(q.y+2).toFixed(1)}px) rotate(${Math.atan2(dy,dx).toFixed(3)}rad)`});
     requestAnimationFrame(paso);
   };
   requestAnimationFrame(paso);
@@ -902,9 +904,10 @@ $('sc-all').addEventListener('click',finish);
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();arrancar()}},{rootMargin:'900px'}).observe(box.parentElement);
 }
 
-// 7) El árbol: ramas con hojas de pino, guirnaldas, bolas y luces, movido por el viento
-{
-  const cv=$('pino'),c=cv.getContext('2d'),AW=360,AH=500,TOP=82,BOT=386,MX=180;
+// 7) El árbol: ramas con hojas de pino, guirnaldas, bolas y luces, movido por el viento.
+// Se usa dos veces: al final del regalo y de fondo en la pantalla de espera.
+function pino(cv,tope=9999){
+  const c=cv.getContext('2d'),AW=360,AH=500,TOP=82,BOT=386,MX=180;
   let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+R()*(b-a);
   const ancho=y=>12+Math.pow((y-TOP)/(BOT-TOP),.92)*140;
   const lienzo=(w,h)=>{const k=document.createElement('canvas');k.width=w*2;k.height=h*2;const x=k.getContext('2d');x.scale(2,2);return[k,x]};
@@ -964,11 +967,12 @@ $('sc-all').addEventListener('click',finish);
     c.save();c.translate(sx,sy);c.rotate(Math.sin(t*.95)*.05*rafaga);for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,a2=a+Math.PI/5,r1=i%2?9:23,r2=i%2?23:9;c.fillStyle=i%2?'#d89b34':'#ffe39a';c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);c.lineTo(Math.cos(a2)*r2,Math.sin(a2)*r2);c.fill()}c.restore();
   }
   let anda=false;
-  const medir=()=>{const d=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*d);if(w&&cv.width!==w){cv.width=w;cv.height=Math.round(w*AH/AW)}};
+  const medir=()=>{const d=Math.min(2,devicePixelRatio||1),w=Math.min(tope,Math.round(cv.clientWidth*d));if(w&&cv.width!==w){cv.width=w;cv.height=Math.round(w*AH/AW)}};
   const cuadro=t=>{if(!anda)return;dibujar(t);requestAnimationFrame(cuadro)};
   new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v){medir();if(RM)dibujar(2000);else if(!anda){anda=true;requestAnimationFrame(cuadro)}}else anda=false}).observe(cv);
   addEventListener('resize',()=>{medir();if(RM)dibujar(2000)});
 }
+pino($('pino'));pino($('w-pino'),820);
 
 // Nieve y confeti
 const sn=$('snow'),g2=sn.getContext('2d');
