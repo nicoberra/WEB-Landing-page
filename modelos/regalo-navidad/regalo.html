@@ -219,6 +219,34 @@ body.quieta{overflow:hidden}
 .zn b{background:var(--gold);padding:5px 9px;border-radius:99px;box-shadow:0 3px 10px rgba(0,0,0,.35);margin:0 10px}
 .zn.i{flex-direction:row-reverse;translate:-100% -50%}
 @media (min-width:700px){.fl{width:88px}.fl img{width:66px;height:66px;border-radius:15px}.fl span{font-size:12.5px}.zn{font-size:14px}}
+#vivo{position:relative;margin-top:20px;height:min(118vw,560px);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#141f5c}
+#vivo .lienzo{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+#vivo.listo .lienzo{opacity:1}
+#vivo.full{position:fixed;inset:0;z-index:60;height:auto;margin:0;border:0;border-radius:0}
+.fotito{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:3px;width:84px;-webkit-tap-highlight-color:transparent}
+.fotito .m{display:block;position:relative;width:56px;height:56px;border:2.5px solid #fff;border-radius:13px;box-shadow:0 4px 14px rgba(0,0,0,.45);background:#fff}
+.fotito img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.fotito b{position:absolute;right:-8px;top:-8px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--gold);color:#0c2219;font:700 13px/24px 'Hanken Grotesk',sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.fotito b:empty{display:none}
+.fotito i{font:700 11.5px/1.12 'Hanken Grotesk',sans-serif;font-style:normal;color:#fff;text-align:center;text-shadow:0 1px 2px #0b1626,0 0 6px #0b1626,0 0 2px #0b1626;text-wrap:balance}
+.fotito:focus-visible .m{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.fotito .m{animation:brota .35s cubic-bezier(.2,1.3,.4,1);transform-origin:50% 100%}}
+@keyframes brota{from{transform:scale(.4);opacity:0}}
+.mb{position:absolute;z-index:3;min-height:44px;border:0;border-radius:99px;font:700 14px/1 'Hanken Grotesk',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.mb.abrir{top:12px;right:12px;padding:0 18px;background:var(--gold);color:#0c2219}
+.mb.x{top:calc(14px + env(safe-area-inset-top));left:14px;width:44px;background:rgba(8,26,18,.8);color:#fff;font-size:18px}
+#vivo.full .mb.abrir{display:none}
+.zonas{position:absolute;z-index:3;left:0;right:0;bottom:10px;display:flex;gap:6px;justify-content:center;padding:0 8px}
+#vivo.full .zonas{bottom:calc(18px + env(safe-area-inset-bottom))}
+.zonas button{min-height:44px;padding:0 11px;white-space:nowrap;border:1px solid rgba(255,255,255,.25);border-radius:99px;background:rgba(8,26,18,.78);color:#fbf4e6;font:600 12.5px/1 'Hanken Grotesk',sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.zonas button.el{background:var(--gold);color:#0c2219;border-color:var(--gold)}
+#m-foto{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:12px;background:rgba(6,18,14,.78);border:0;padding:20px;color:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#m-foto.v{opacity:1;pointer-events:auto}
+#m-foto img{width:min(72vw,300px);aspect-ratio:1;object-fit:cover;border-radius:20px;border:4px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:scale(.85);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+#m-foto.v img{transform:none}
+#m-foto b{font:500 26px var(--serif)}#m-foto span{font-size:13px;color:var(--soft)}
+#vivo .maplibregl-ctrl-attrib{font-size:10px;opacity:.6}
+#vivo .maplibregl-cooperative-gesture-screen{font:600 16px 'Hanken Grotesk',sans-serif;padding:0 30px;text-align:center}
 .osm{margin:0;font-size:11px;opacity:.55;text-align:right}
 #place{display:flex;gap:12px;align-items:center}
 #place img{width:54px;height:54px;border-radius:12px;object-fit:cover}
@@ -316,7 +344,7 @@ body.quieta{overflow:hidden}
   </section>
   <div id="resto" hidden>
     <!-- Historia: oculta por pedido de Nico (para mostrarla, sacar "hidden") --><section hidden><div class="eyebrow reveal">Nuestra historia</div><h2 class="reveal">Lo que nos trajo hasta acá</h2><ol class="time" id="time"></ol></section>
-    <section><div class="eyebrow reveal">Nuestros lugares</div><h2 class="reveal">El mapa de lo que vivimos hasta ahora</h2><p class="soft reveal">Tocá una foto para verla más grande.</p><div class="mq" id="map"></div><div class="place" id="place" aria-live="polite" hidden></div></section>
+    <section><div class="eyebrow reveal">Nuestros lugares</div><h2 class="reveal">El mapa de lo que vivimos hasta ahora</h2><p class="soft reveal">Tocá una foto para verla más grande.</p><div id="vivo" hidden></div><div class="mq" id="map"></div><div class="place" id="place" aria-live="polite" hidden></div></section>
     <!-- Tarjeta para raspar: oculta por ahora (para mostrarla, sacar "hidden") -->
     <section class="c" hidden><div class="eyebrow reveal">El último regalo</div><h2 class="reveal">Raspá la tarjeta</h2><div class="scratch" id="scratch"><div class="coupon"><small>VALE POR</small><b id="vale"></b><span id="vale-de"></span></div><canvas id="sc" aria-label="Tarjeta para raspar"></canvas></div><button class="btn" id="sc-all" type="button">Raspar todo</button></section>
     <section class="c fin"><canvas id="pino" role="img" aria-label="Árbol de Navidad con guirnaldas y luces"></canvas><h1 class="reveal" id="final"></h1><p class="frase reveal" id="final2"></p><p class="firma reveal" id="firma"></p><p class="sample" id="sample"></p></section>
@@ -726,6 +754,81 @@ sc.addEventListener('pointerdown',e=>{if(done)return;down=true;last=null;sc.setP
 sc.addEventListener('pointermove',e=>{if(down)rub(pos(e))});
 sc.addEventListener('pointerup',()=>{if(down){down=false;check()}});
 $('sc-all').addEventListener('click',finish);
+
+// Mapa navegable, como el de Fotos del iPhone: se mueve y se acerca con los dedos.
+// Si los mapas no cargan (sin conexión), quedan los mapas quietos de arriba.
+{
+  const F=DATA.fotosMapa,box=$('vivo'),quietos=$('map');let mapa,marcas=new Map(),ok=false;
+  const ZON=[['Todo',null],['Buenos Aires',['keen','lujan','pilar','rodriguez','moreno','sanmiguel','oeste','caba']],['La costa',['costa','lavalle']],['Brasil',['cristo','riobonito','buzios']]];
+  const cargar=()=>new Promise((si,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='assets/mapa/maplibre-gl.css';document.head.append(l);const j=document.createElement('script');j.src='assets/mapa/maplibre-gl.js';j.onload=si;j.onerror=no;document.head.append(j)});
+  const nm=['coalesce',['get','name:es'],['get','name:latin'],['get','name']];
+  const estilo={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{m:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},layers:[
+    {id:'tierra',type:'background',paint:{'background-color':['interpolate',['linear'],['zoom'],3,'#457a66',8,'#47705c']}},
+    {id:'verde',type:'fill',source:'m','source-layer':'landcover',filter:['in',['get','class'],['literal',['wood','grass','wetland','farmland']]],paint:{'fill-color':['match',['get','class'],'wood','#2c6d68','wetland','#2d6a78','farmland','#4a7560','#40705f'],'fill-opacity':.75}},
+    {id:'arena',type:'fill',source:'m','source-layer':'landcover',filter:['in',['get','class'],['literal',['sand','rock','ice']]],paint:{'fill-color':'#82765f','fill-opacity':.8}},
+    {id:'ciudad',type:'fill',source:'m','source-layer':'landuse',filter:['in',['get','class'],['literal',['residential','suburb','neighbourhood','commercial','industrial']]],paint:{'fill-color':'#3c475d','fill-opacity':.95}},
+    {id:'parque',type:'fill',source:'m','source-layer':'park',paint:{'fill-color':'#2f7162','fill-opacity':.45}},
+    {id:'agua',type:'fill',source:'m','source-layer':'water',paint:{'fill-color':['interpolate',['linear'],['zoom'],2,'#0b1145',4.5,'#141f5c',7,'#213077',11,'#24347f']}},
+    {id:'rios',type:'line',source:'m','source-layer':'waterway',paint:{'line-color':'#24347f','line-width':['interpolate',['linear'],['zoom'],4,.5,10,1.6]}},
+    {id:'calles',type:'line',source:'m','source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['secondary','tertiary','minor']]],paint:{'line-color':'#7583a8','line-opacity':.55,'line-width':['interpolate',['linear'],['zoom'],9,.3,13,1.2]}},
+    {id:'rutas',type:'line',source:'m','source-layer':'transportation',minzoom:5,filter:['in',['get','class'],['literal',['motorway','trunk','primary']]],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#93a3cf','line-width':['interpolate',['linear'],['zoom'],5,.4,9,1.6,13,3.5]}},
+    {id:'provincias',type:'line',source:'m','source-layer':'boundary',minzoom:5,filter:['==',['get','admin_level'],4],paint:{'line-color':'#8d5673','line-width':.7,'line-opacity':.6,'line-dasharray':[3,2]}},
+    {id:'paises',type:'line',source:'m','source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#8a4468','line-width':1.1}},
+    {id:'mares',type:'symbol',source:'m','source-layer':'water_name',filter:['in',['get','class'],['literal',['ocean','sea','bay']]],layout:{'text-field':nm,'text-font':['Noto Sans Italic'],'text-size':15,'text-letter-spacing':.15,'text-max-width':7},paint:{'text-color':'#4f7fcf'}},
+    {id:'lugares',type:'symbol',source:'m','source-layer':'place',filter:['in',['get','class'],['literal',['city','town']]],layout:{'text-field':nm,'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],3,['match',['get','class'],'city',11,9],10,['match',['get','class'],'city',19,14]],'text-max-width':8,'symbol-sort-key':['get','rank']},paint:{'text-color':'#eef2f4','text-halo-color':'#243a48','text-halo-width':1.3}},
+    {id:'nombrepais',type:'symbol',source:'m','source-layer':'place',maxzoom:7,filter:['==',['get','class'],'country'],layout:{'text-field':nm,'text-font':['Noto Sans Bold'],'text-size':13,'text-transform':'uppercase','text-letter-spacing':.04},paint:{'text-color':'#d6a6bd','text-halo-color':'#2b3f4c','text-halo-width':1.2}}
+  ]};
+  const marco=ids=>{const b=new maplibregl.LngLatBounds();F.filter(f=>!ids||ids.includes(f.id)).forEach(f=>b.extend(f.en));return b};
+  const borde=()=>({padding:{top:80,bottom:120,left:52,right:52},maxZoom:10.5});
+  // Las fotos cercanas se juntan en una con el número de lugares; al acercarse se separan
+  function agrupar(){
+    const g=[];
+    for(const f of[...F].sort((a,b)=>b.orden-a.orden)){const q=mapa.project(f.en);const c=g.find(x=>Math.hypot(x.q.x-q.x,x.q.y-q.y)<70);c?c.f.push(f):g.push({q,f:[f]})}
+    const usados=new Set();
+    for(const c of g){
+      const k=c.f[0].id,n=c.f.length;let en=c.f[0].en;
+      if(n>1){let x=0,y=0;for(const f of c.f){x+=f.en[0];y+=f.en[1]}en=[x/n,y/n]}
+      usados.add(k);let m=marcas.get(k);
+      if(!m){const e=document.createElement('button');e.type='button';e.className='fotito';e.innerHTML=`<span class="m"><img src="${esc(c.f[0].f)}" alt=""><b></b></span><i></i>`;m={e,k:new maplibregl.Marker({element:e,anchor:'top',offset:[0,-30]}).setLngLat(en).addTo(mapa)};marcas.set(k,m);e.addEventListener('click',ev=>{ev.stopPropagation();tocar(m.g)})}
+      m.g=c.f;m.k.setLngLat(en);m.e.querySelector('b').textContent=n>1?n:'';m.e.querySelector('i').textContent=n>1?'':c.f[0].lugar;
+      m.e.setAttribute('aria-label',n>1?`${n} lugares, tocá para acercarte`:`Ver la foto de ${c.f[0].lugar}`);
+    }
+    for(const[k,m]of marcas)if(!usados.has(k)){m.k.remove();marcas.delete(k)}
+  }
+  function tocar(g){
+    if(g.length>1){const b=new maplibregl.LngLatBounds();g.forEach(f=>b.extend(f.en));mapa.fitBounds(b,{padding:{top:110,bottom:130,left:70,right:70},maxZoom:12.5,duration:RM?0:1300});return}
+    const f=g[0],v=$('m-foto');v.innerHTML=`<img src="${esc(f.f)}" alt=""><b>${nom(f.lugar)}</b>${f.p?`<p>${nom(f.p)}</p>`:''}<span>Tocá para cerrar</span>`;v.classList.add('v');
+  }
+  function ir(i){
+    box.querySelectorAll('.zonas button').forEach((b,j)=>b.classList.toggle('el',i===j));
+    mapa.fitBounds(marco(ZON[i][1]),{...borde(),duration:RM?0:1400});
+  }
+  function pantalla(si){
+    box.classList.toggle('full',si);document.body.classList.toggle('quieta',si);$('m-x').hidden=!si;
+    si?mapa.cooperativeGestures.disable():mapa.cooperativeGestures.enable();
+    mapa.resize();
+  }
+  function fallo(){if(ok)return;box.hidden=true;quietos.hidden=false;try{mapa&&mapa.remove()}catch(e){}}
+  async function arrancar(){
+    try{
+      box.hidden=false;quietos.hidden=true;$('place').hidden=true;
+      await cargar();
+      const d=document.createElement('div');d.className='lienzo';box.append(d);
+      mapa=new maplibregl.Map({container:d,style:estilo,bounds:marco(),fitBoundsOptions:borde(),minZoom:1.6,maxZoom:13,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true},cooperativeGestures:true,
+        locale:{'CooperativeGesturesHandler.WindowsHelpText':'Usá Ctrl y la rueda para acercar el mapa','CooperativeGesturesHandler.MacHelpText':'Usá ⌘ y la rueda para acercar el mapa','CooperativeGesturesHandler.MobileHelpText':'Usá dos dedos para mover el mapa, o tocá «Abrir el mapa»','AttributionControl.ToggleAttribution':'Aviso legal'}});
+      mapa.touchZoomRotate.disableRotation();
+      const reloj=setTimeout(fallo,15000);
+      mapa.once('load',()=>{
+        ok=true;clearTimeout(reloj);box.classList.add('listo');agrupar();mapa.on('move',agrupar);
+        box.insertAdjacentHTML('beforeend',`<button class="mb x" id="m-x" type="button" aria-label="Cerrar el mapa" hidden>✕</button><button class="mb abrir" id="m-abrir" type="button">Abrir el mapa</button><div class="zonas">${ZON.map((z,i)=>`<button type="button"${i?'':' class="el"'}>${z[0]}</button>`).join('')}</div><button id="m-foto" type="button" aria-label="Cerrar la foto"></button>`);
+        $('m-x').onclick=()=>pantalla(false);$('m-abrir').onclick=()=>pantalla(true);$('m-foto').onclick=()=>$('m-foto').classList.remove('v');
+        box.querySelectorAll('.zonas button').forEach((b,i)=>b.onclick=()=>ir(i));
+        box.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+      });
+    }catch(e){console.warn('Mapa sin conexión',e);fallo()}
+  }
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();arrancar()}},{rootMargin:'900px'}).observe(box.parentElement);
+}
 
 // 7) El árbol: ramas con hojas de pino, guirnaldas, bolas y luces, movido por el viento
 {
