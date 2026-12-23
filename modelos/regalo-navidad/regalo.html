@@ -177,8 +177,11 @@ body.quieta{overflow:hidden}
 .env .front{position:absolute;inset:0;border-radius:6px;background:#f3e8d2;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
 .env .front::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%)}
 .env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:#efe1c6;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.3,.7,.2,1);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
-.stamp{position:absolute;z-index:4;left:50%;top:44%;width:30%;aspect-ratio:4/5;translate:-50% -50%;rotate:-7deg;border:0;padding:5px;background:#fff;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.3);transition:transform .5s,opacity .5s}
-.stamp .ph{width:100%;height:100%;border-radius:3px}
+.stamp{position:absolute;z-index:4;left:50%;top:44%;width:34%;aspect-ratio:4/5.35;translate:-50% -50%;rotate:-7deg;border:0;padding:0;background:none;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35));transition:transform .5s,opacity .5s;-webkit-tap-highlight-color:transparent}
+.stamp .est{display:grid;grid-template-rows:1fr auto;gap:3px;width:100%;height:100%;padding:9px 9px 5px;background:#fbf4e6;box-sizing:border-box}
+.stamp .ph{width:100%;height:100%;min-height:0;border-radius:1px;outline:1px solid rgba(60,40,20,.25)}
+.stamp .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.stamp em{font:600 9px/1 var(--serif);font-style:normal;letter-spacing:.06em;color:#8e1620;text-align:center;white-space:nowrap}
 .stamp .ph span{display:none}
 @media (prefers-reduced-motion:no-preference){.stamp{animation:pulse 1.8s ease-in-out infinite}}
 .env.open .stamp{transform:translateY(-60px) rotate(25deg) scale(.6);opacity:0;pointer-events:none;animation:none}
@@ -190,6 +193,9 @@ body.quieta{overflow:hidden}
 .letter p{margin:0 0 .9em}
 .letter .hi{font:600 30px var(--hand);color:var(--red2);margin-bottom:.5em}
 .letter .sign{font:600 28px var(--hand);text-align:right;margin:0}
+.letter{cursor:pointer;-webkit-tap-highlight-color:transparent}.letter .guardar{margin:18px 0 0;text-align:center;font:500 13px/1.3 'Hanken Grotesk',sans-serif;color:#8a7b6e}
+.letter.sale{opacity:0;transform:scale(.9) translateY(40px);transition:opacity .4s ease,transform .4s ease}
+.letter:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 /* Portada y demás */
 .frase{font:italic 500 21px/1.3 var(--serif);margin:8px auto 0;max-width:22ch}
 #pino{display:block;width:min(92vw,380px);aspect-ratio:360/500;margin:0 auto 10px}
@@ -338,9 +344,9 @@ body.quieta{overflow:hidden}
   </section>
   <section id="s-carta" hidden>
     <div class="c cab"><p class="big reveal">Eso no es todo…</p><h2 class="reveal">Te llegó una carta</h2><p class="soft reveal">¿No querés abrirla?</p></div>
-    <div class="env" id="env"><div class="back"></div><div class="paper"><i></i><i></i><i style="width:70%"></i></div><div class="front"></div><div class="flap"></div><button class="stamp" id="stamp" type="button" aria-label="Abrir la carta"><span class="ph" id="stamp-f"></span></button></div>
+    <div class="env" id="env"><div class="back"></div><div class="paper"><i></i><i></i><i style="width:70%"></i></div><div class="front"></div><div class="flap"></div><button class="stamp" id="stamp" type="button" aria-label="Abrir la carta"><span class="est" id="est"><span class="ph" id="stamp-f"></span><em>Navidad 2026</em></span></button></div>
     <p class="hint" id="hint">Tocá la estampa</p>
-    <div class="letter" id="letter" hidden></div>
+    <div class="letter" id="letter" role="button" tabindex="0" aria-label="Carta. Tocala para guardarla en el sobre" hidden></div>
   </section>
   <div id="resto" hidden>
     <!-- Historia: oculta por pedido de Nico (para mostrarla, sacar "hidden") --><section hidden><div class="eyebrow reveal">Nuestra historia</div><h2 class="reveal">Lo que nos trajo hasta acá</h2><ol class="time" id="time"></ol></section>
@@ -437,7 +443,15 @@ const pin='<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 27s9-8.6 9-1
 // Contenido
 $('cam').outerHTML=camSvg;
 $('stamp-f').innerHTML=photo(DATA.estampa);
-$('letter').innerHTML=`<p class="hi">${nom(DATA.saludo)}</p>${DATA.carta.map(p=>`<p>${nom(p)}</p>`).join('')}<p class="sign">${esc(DATA.de)}</p>`;
+// Borde de estampilla: onditas recortadas todo alrededor (se recalcula si cambia el tamaño)
+function ondas(){
+  const e=$('est'),w=e.offsetWidth,h=e.offsetHeight;if(!w||!h)return;
+  const lado=(L,dx,dy,x,y)=>{const n=Math.max(4,Math.round(L/9)),t=L/n,r=t*.3,g=(t-2*r)/2;let d='';
+    for(let k=0;k<n;k++){x+=dx*g;y+=dy*g;d+=`L${x.toFixed(2)} ${y.toFixed(2)}`;x+=dx*2*r;y+=dy*2*r;d+=`A${r.toFixed(2)} ${r.toFixed(2)} 0 0 0 ${x.toFixed(2)} ${y.toFixed(2)}`;x+=dx*g;y+=dy*g;d+=`L${x.toFixed(2)} ${y.toFixed(2)}`}return d};
+  e.style.clipPath=`path('M0 0${lado(w,1,0,0,0)}${lado(h,0,1,w,0)}${lado(w,-1,0,w,h)}${lado(h,0,-1,0,h)}Z')`;
+}
+new ResizeObserver(ondas).observe($('est'));
+$('letter').innerHTML=`<p class="hi">${nom(DATA.saludo)}</p>${DATA.carta.map(p=>`<p>${nom(p)}</p>`).join('')}<p class="sign">${esc(DATA.de)}</p><p class="guardar">Tocá la carta para guardarla en el sobre</p>`;
 $('time').innerHTML=DATA.historia.map(h=>`<li class="reveal"><div class="d">${esc(h.d)}</div><h3>${nom(h.t)}</h3><p>${nom(h.p)}</p></li>`).join('');
 // El mapa: imágenes quietas (general + tres acercamientos) con la foto de cada lugar encima.
 // Las posiciones están en porcentaje y salen de la ubicación real de cada lugar.
@@ -745,6 +759,19 @@ $('stamp').addEventListener('click',()=>{
     $('letter').hidden=false;$('resto').hidden=false;paint();bajar($('s-carta'));
   },RM?50:1900);
 });
+
+// Tocando la carta se vuelve a guardar en el sobre; con la estampa se abre otra vez
+function guardarCarta(){
+  const l=$('letter'),env=$('env'),sc=$('s-carta');if(l.hidden||l.classList.contains('sale'))return;
+  l.classList.add('sale');
+  setTimeout(()=>{
+    l.hidden=true;l.classList.remove('sale');env.hidden=false;sc.querySelector('.cab').hidden=false;
+    $('hint').hidden=false;$('hint').textContent='Tocá la estampa para leerla de nuevo';bajar(sc);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{env.classList.remove('open');sc.classList.remove('abierta')}));
+  },RM?0:420);
+}
+$('letter').addEventListener('click',guardarCarta);
+$('letter').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();guardarCarta()}});
 
 // 6) Tarjeta para raspar
 let cx,done=false,down=false,last=null,anchoSc=0;
