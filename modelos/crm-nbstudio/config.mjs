@@ -12,7 +12,7 @@ export default {
     lang: 'es', locale: 'es_AR', url: '',
     title: 'CRM · NB.studio',
     description: 'Panel para llevar pedidos, clientes, productos y caja de un negocio. Hecho por NB.studio.',
-    ogImage: '', themeColor: '#f4f6fb', structuredData: false,
+    ogImage: '', themeColor: '#141414', structuredData: false,
   },
   person: { name: 'NB.studio', profession: 'CRM para negocios' },
   logo: { type: 'monogram', text: 'NB' },
@@ -21,7 +21,7 @@ export default {
   // Solo para la revisión automática (la página usa sus propios colores)
   colors: {
     light: {
-      bg: '#f4f6fb', surface: '#ffffff', placeholder: '#dfe3ef', ink: '#0f1440', muted: '#535a7c',
+      bg: '#141414', surface: '#ffffff', placeholder: '#dfe3ef', ink: '#0f1440', muted: '#535a7c',
       line: '#dfe3ef', accent: '#2b44ff', accentInk: '#ffffff', accentSoft: '#e8ecff', highlight: '#ffd23f',
     },
   },
