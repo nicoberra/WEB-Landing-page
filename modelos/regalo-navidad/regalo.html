@@ -502,7 +502,7 @@ const pad=n=>String(n).padStart(2,'0');
 function cuenta(){
   if(activo)return;
   const ms=DATA.abre-Date.now();
-  if(ms<=0||location.hash==='#espiar'){activo=true;wait.hidden=true;pre.hidden=false;escribir(0);return}
+  if(ms<=0||location.hash==='#espiar'){activo=true;wait.hidden=true;pre.hidden=false;escribir(0);setTimeout(()=>precargar(),1500);return}
   wait.hidden=false;
   const s=Math.floor(ms/1000);
   $('cd-d').textContent=Math.floor(s/86400);$('cd-h').textContent=pad(Math.floor(s%86400/3600));
@@ -650,13 +650,22 @@ function esperarFotos(){const o=new IntersectionObserver(e=>{if(e[0].isIntersect
 const M=DATA.meses,N=M.length;$('cam-n').textContent=String(N).padStart(2,'0'); // contador de fotos que quedan
 const otra=i=>i>0&&M[i-1].m===M[i].m; // otra foto del mismo mes
 const rot=i=>(((i*37)%11-5)*.7)||2;
+// Las fotos se van bajando de antemano, en orden, para que cada una salga de la cámara ya cargada
+const bajadas=[];
+function lista(i){
+  if(i<0||i>=N||!M[i].f)return Promise.resolve();
+  return bajadas[i]||(bajadas[i]=new Promise(ok=>{const im=new Image();im.onload=()=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(ok);im.onerror=ok;im.src=M[i].f}));
+}
+async function precargar(){for(let i=0;i<N;i++)await lista(i)}
 function sacarFotos(){imprimir(0)}
+// Espera a que la foto esté cargada (como mucho 8 s) y recién ahí la imprime
+function imprimir(i){if(i>0&&otra(i))$('count').textContent='Una fotito más…';Promise.race([lista(i),new Promise(r=>setTimeout(r,8000))]).then(()=>{lista(i+1);imprimirYa(i)})}
 // Cuando la foto ya salió, se agranda para verla bien: crece hacia abajo y, si no alcanza el lugar, sube un poco por delante de la cámara
 function reposo(p){const pl=$('pile'),h=p.offsetHeight,sube=$('camara').clientWidth*.25,s=Math.max(1,Math.min(1.4,(innerWidth-44)/p.offsetWidth,(pl.clientHeight-6+sube)/h));return `translateY(${Math.round(Math.min(22,pl.clientHeight-6-h*s))}px) scale(${s.toFixed(3)})`} // como mucho tapa la base negra de la cámara
 const caras=i=>{const x=M[i],o=otra(i);return `<span class="f"><span class="ph">${photo(x.f)}</span><b>${esc(x.m)}</b><small>${esc(x.p)}</small></span><span class="b${(x.atras||'').length>95?' largo':''}"><span class="b-n">${i+1}</span><span class="b-t">${o?'':nom(x.atras||'')}</span><span class="b-d">${esc(x.fecha||'')}</span></span>`};
 // La primera foto de cada mes sale dada vuelta, con el texto atrás. Las demás del mismo mes ("otra")
 // salen solas, ya del lado de la foto, más rápido, y se apoyan encima de la anterior.
-function imprimir(i){
+function imprimirYa(i){
   const x=M[i],o=otra(i),p=document.createElement('button'),cam=$('camara'),sec=$('s-fotos'),v=o?'':' rotateY(180deg)';
   p.className='print'+(o?' flip':'');p.type='button';p.dataset.i=i;p.setAttribute('aria-label',o?x.m+', otra foto':`Foto ${i+1}, dada vuelta`);
   p.style.transform='translateY(-104%)'+v;p.style.visibility='hidden';
@@ -681,11 +690,12 @@ function imprimir(i){
 let finImp=0;
 // La foto ya se ve de frente: si el mes tiene más fotos, salen solas; si no, espera el toque
 function vista(p,i){
-  if(i<N-1&&otra(i+1)){p.classList.remove('top');setTimeout(()=>imprimir(i+1),RM?0:(otra(i)?0:o_espera));return}
+  if(i<N-1&&otra(i+1)){p.classList.remove('top');setTimeout(()=>imprimir(i+1),RM?0:(otra(i)?o_mira:o_espera));return}
   p.classList.add('top');
   $('count').innerHTML=(i<N-1?`${i+1} de ${N} · tocala de nuevo y sale la siguiente`:'Bajá, que hay algo más')+(i?'<span>Deslizá a la derecha para ver las anteriores</span>':'');
   if(i===N-1){$('s-carta').hidden=false;setTimeout(()=>bajar($('s-carta')),RM?0:3200)}
 }
+const o_mira=1300; // cuánto se mira cada foto del mismo mes antes de que salga la otra
 const o_espera=900; // espera a que la primera termine de darse vuelta // cuánto se mira cada foto antes de que salga la otra del mismo mes
 $('pile').addEventListener('click',e=>{
   if(arrastre){arrastre=false;return}
