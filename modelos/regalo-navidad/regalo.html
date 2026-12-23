@@ -531,18 +531,19 @@ const pad=n=>String(n).padStart(2,'0');
 let noel=false;
 function vueloNoel(){
   const tr=document.querySelector('#wait .trineo');if(!tr||RM||noel)return;noel=true;
-  const SUBE=14000,SALE=2800,PAUSA=3000,V=3;let t0=0;
+  const SUBE=16000,SALE=2800,PAUSA=2500,V=3;let t0=0;
   const paso=ts=>{
     if(activo||wait.hidden)return;
     if(!t0)t0=ts;
     const e=(ts-t0)%(SUBE+SALE+PAUSA),W=wait.clientWidth,H=wait.clientHeight,w=tr.clientWidth,h=tr.clientHeight;
     const en=t=>{const a=t*V*2*Math.PI-Math.PI/2;return{x:W/2+W*(.56-.38*t)*Math.sin(a),y:H*(.86-.78*t),c:Math.cos(a)}};
     let x,y,c,k,op=1;
-    if(e<SUBE){const t=e/SUBE,q=en(t);x=q.x;y=q.y;c=q.c;k=(.95-.3*t)*(1+.12*c);op=Math.min(1,t*14)}
+    if(e<SUBE){const t=e/SUBE,q=en(t);x=q.x;y=q.y+H*.022*q.c;c=q.c;k=(.95-.3*t)*(1+.2*c);op=Math.min(1,t*14)}
     else if(e<SUBE+SALE){const u=(e-SUBE)/SALE,q=en(1);x=q.x+(W*1.2-q.x+w)*u*u;y=q.y-H*.1*u;c=1;k=.65}
     else{x=-w*2;y=0;c=1;k=.65;op=0}
-    const del=c>=0;tr.style.zIndex=del?2:0;tr.style.opacity=op;
-    tr.style.transform=`translate(${(x-w/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px) scale(${(del?k:-k).toFixed(3)},${k.toFixed(3)}) rotate(-7deg)`;
+    // En las puntas el trineo dobla: se va angostando, da la vuelta y recién ahí pasa para atrás (o para adelante)
+    const del=c>=0,giro=Math.max(-1,Math.min(1,c*2.4));tr.style.zIndex=del?2:0;tr.style.opacity=op*(del?1:.8);
+    tr.style.transform=`translate(${(x-w/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px) scale(${(k*giro).toFixed(3)},${k.toFixed(3)}) rotate(${(-7+3*c).toFixed(1)}deg)`;
     requestAnimationFrame(paso);
   };
   requestAnimationFrame(paso);
