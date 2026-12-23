@@ -13,7 +13,7 @@ export default {
     locale: 'es_AR',
     // PENDIENTE: la dirección final cuando se publique (se usa en el aviso
     // del calendario, regalo.ics)
-    url: 'https://regalo-navidad-nsaoq.vercel.app',
+    url: 'https://regalo.nbestudio.com.ar',
     title: 'Un regalo para vos',
     description: 'Se abre el 24 a la noche, a las 12 en punto. Un regalo de Navidad para Sofi, con fotos, un mapa y una carta.',
     ogImage: '',
