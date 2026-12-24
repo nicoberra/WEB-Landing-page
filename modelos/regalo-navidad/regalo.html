@@ -92,7 +92,7 @@ body.quieta{overflow:hidden}
 #s-juntos .baja{margin-top:26px;font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:no-preference){.baja{animation:bob 2.4s ease-in-out infinite}}
 #s-fotos{min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding:28px 22px 40px!important}
-#s-fotos .t{font-size:clamp(24px,6.6vw,30px);text-align:center;margin-bottom:14px}
+#s-fotos .t{font-size:clamp(24px,6.6vw,30px);text-align:center;margin-bottom:14px;padding:0 42px;text-wrap:balance} /* aire a los costados: el botón de la música no lo tapa */
 #s-carta{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 #s-carta .cab{gap:8px}
 #s-carta .cab .big{margin-bottom:26px;color:var(--gold)}
@@ -178,11 +178,11 @@ body.quieta{overflow:hidden}
 /* Carta: sobre */
 .env{position:relative;width:min(86vw,340px);aspect-ratio:1.45;margin:40px auto 0;perspective:900px}
 .env .back{position:absolute;inset:0;background:#e9dcc2;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.env .paper{position:absolute;left:6%;right:6%;top:8%;bottom:6%;background:#fffaf0;border-radius:4px;transition:transform 1s cubic-bezier(.3,.7,.2,1) .5s;padding:12px;font:15px/1.4 var(--serif);color:#6a5d55;overflow:hidden}
+.env .paper{position:absolute;left:6%;right:6%;top:8%;bottom:6%;z-index:1;background:#fffaf0;border-radius:4px;transition:transform 1s cubic-bezier(.3,.7,.2,1) .5s;padding:12px;font:15px/1.4 var(--serif);color:#6a5d55;overflow:hidden}
 .env .paper i{display:block;height:5px;background:#e8dcc6;border-radius:3px;margin:9px 0}
 .env .front{position:absolute;inset:0;border-radius:6px;background:#f3e8d2;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
 .env .front::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%)}
-.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:#efe1c6;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.3,.7,.2,1);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:#efe1c6;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.3,.7,.2,1),z-index 0s .3s;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
 .stamp{position:absolute;z-index:4;left:50%;top:44%;width:34%;aspect-ratio:4/5.35;translate:-50% -50%;rotate:-7deg;border:0;padding:0;background:none;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35));transition:transform .5s,opacity .5s;-webkit-tap-highlight-color:transparent}
 .stamp .est{display:grid;grid-template-rows:1fr auto;gap:3px;width:100%;height:100%;padding:9px 9px 5px;background:#fbf4e6;box-sizing:border-box}
 .stamp .ph{width:100%;height:100%;min-height:0;border-radius:1px;outline:1px solid rgba(60,40,20,.25)}
@@ -191,7 +191,7 @@ body.quieta{overflow:hidden}
 .stamp .ph span{display:none}
 @media (prefers-reduced-motion:no-preference){.stamp{animation:pulse 1.8s ease-in-out infinite}}
 .env.open .stamp{transform:translateY(-60px) rotate(25deg) scale(.6);opacity:0;pointer-events:none;animation:none}
-.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
 .env.open .paper{transform:translateY(-58%)}
 #s-carta .c{transition:opacity .4s}#s-carta.abierta>.c,#s-carta.abierta .hint{opacity:0}
 .hint{text-align:center;color:var(--gold);font-weight:600;margin-top:22px}
@@ -273,6 +273,7 @@ body.quieta{overflow:hidden}
 .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .6s}
 .scratch canvas.gone{opacity:0;pointer-events:none}
 .btn{min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid var(--line);background:transparent;margin:16px auto 0}
+.btn.otra{display:block;margin-top:34px;color:var(--gold);border-color:var(--gold);font:inherit;font-weight:600;cursor:pointer}
 .sample{font-size:12px;color:var(--soft);opacity:.75;margin-top:16px}
 </style>
 </head>
@@ -359,7 +360,7 @@ body.quieta{overflow:hidden}
     <section><div class="eyebrow reveal">Nuestros lugares</div><h2 class="reveal">El mapa de lo que vivimos hasta ahora</h2><p class="soft reveal">Tocá una foto para verla más grande.</p><div id="vivo" hidden></div><div class="mq" id="map"></div><div class="place" id="place" aria-live="polite" hidden></div></section>
     <!-- Tarjeta para raspar: oculta por ahora (para mostrarla, sacar "hidden") -->
     <section class="c" hidden><div class="eyebrow reveal">El último regalo</div><h2 class="reveal">Raspá la tarjeta</h2><div class="scratch" id="scratch"><div class="coupon"><small>VALE POR</small><b id="vale"></b><span id="vale-de"></span></div><canvas id="sc" aria-label="Tarjeta para raspar"></canvas></div><button class="btn" id="sc-all" type="button">Raspar todo</button></section>
-    <section class="c fin"><canvas id="pino" role="img" aria-label="Árbol de Navidad con guirnaldas y luces"></canvas><h1 class="reveal" id="final"></h1><p class="frase reveal" id="final2"></p><p class="firma reveal" id="firma"></p><p class="sample" id="sample"></p></section>
+    <section class="c fin"><canvas id="pino" role="img" aria-label="Árbol de Navidad con guirnaldas y luces"></canvas><h1 class="reveal" id="final"></h1><p class="frase reveal" id="final2"></p><p class="firma reveal" id="firma"></p><button class="btn otra" id="otra" type="button">Volver a empezar</button><p class="sample" id="sample"></p></section>
   </div>
 </main>
 
@@ -786,6 +787,9 @@ function repasar(dir){ // dir 1 = para atrás, -1 = para adelante
   sec.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){arrastre=true;setTimeout(()=>arrastre=false,350);repasar(dx>0?1:-1)}});
   sec.addEventListener('pointercancel',()=>x0=null);
 }
+
+// Volver a empezar: arranca todo de nuevo desde arriba
+$('otra').addEventListener('click',()=>{try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);location.reload()});
 
 // 5) La carta: se toca la estampa, se abre el sobre y sale el papel
 $('stamp').addEventListener('click',()=>{
